@@ -1,97 +1,121 @@
 # NicominecithTV
 
-Eine schlanke, eigenständige Twitch-Client-Web-App (HTML/CSS/JS), optimiert für den Einsatz auf dem Fernseher und mobilen Geräten. Entwickelt von Nicominecith und bereitgestellt als:
+A lean, standalone Twitch client web app (HTML/CSS/JS), optimized for the TV and mobile devices. Developed by Nicominecith and shipped as:
 
-- **LG webOS** App (`.ipk`) für LG Smart TVs
-- **Android / Android TV** App (WebView-Shell, `.apk`)
+- **LG webOS** app (`.ipk`) for LG smart TVs
+- **Android / Android TV** app (WebView shell, `.apk`)
+
+The UI is available in **English (default) and German** - switch under Settings -> *Language*.
 
 ---
 
 ## Features
 
-| Funktion | Beschreibung & Bedienung |
+| Feature | Description & usage |
 |---|---|
-| **Eigene AFK-Nachricht** | Einstellungen -> *AFK-Nachricht* (max. 40 Zeichen, leer = "AFK") |
-| **Erweitertes Emote-Menü** | Twitch + 7TV + BetterTTV (über das 😀-Symbol neben dem Chat, die `E`-Taste oder `/emotes`) |
-| **Dynamische Tabs** | 7TV oder BetterTTV in den Einstellungen deaktivieren blendet die entsprechenden Tabs aus |
-| **Gesperrte Emotes mit Hinweis** | Kanal-Abos/Follower/Bits-Emotes, die du nicht nutzen kannst, werden mit 🔒 grau dargestellt (Antippen für Details) |
-| **Sub-Button & QR-Code** | ⭐-Button öffnet direkt einen QR-Code zu `twitch.tv/subs/<kanal>` |
-| **Nachrichten kopieren** | Nachricht gedrückt halten |
-| **Mod-Menü per Geste** | Dreifach-Tipp auf eine Nachricht (nur für Moderatoren) |
-| **Nachrichten beantworten** | Nachricht nach rechts wischen |
-| **Zentrierter AFK-Bildschirm** | Inklusive minimalem Anti-Burn-In-Schutz |
+| **Custom AFK message** | Settings -> *AFK message* (max. 40 characters, empty = "AFK") |
+| **Extended emote menu** | Twitch + 7TV + BetterTTV (via the emoji button next to the chat, the `E` key or `/emotes`) |
+| **Dynamic tabs** | Disabling 7TV or BetterTTV in the settings hides the matching tabs |
+| **Locked emotes with hint** | Sub / follower / bits emotes you cannot use are greyed out with a lock (tap for details) |
+| **Sub button & QR code** | The star button opens a QR code for `twitch.tv/subs/<channel>` |
+| **Copy messages** | Long-press a message |
+| **Mod menu by gesture** | Triple-tap a message (moderators only) |
+| **Reply to messages** | Swipe a message to the right |
+| **Centered AFK screen** | With minimal anti burn-in protection |
+| **Live notifications** | Overlay at the top right when a channel you follow goes live (Settings -> *Live notifications* / *Notification style*) |
+| **Update check** | Automatic on startup, or manually under Settings -> *System: Check for updates* |
+| **Repositories** | Settings -> *Repositories*: manage update sources, add the repo to Homebrew Channel |
+| **Language** | Settings -> *Language*: English / German |
 
-> **Hinweis zur Anmeldung:** Damit die App anzeigt, welche Emotes *du* besitzt (und alle anderen als gesperrt markieren kann), benötigt die App den Scope `user:read:emotes`. Logge dich nach dem Update einmal kurz aus und wieder ein.
-
----
-
-## Installation auf LG webOS Fernsehern
-
-Die App ist **vollkommen kostenlos** und kann direkt heruntergeladen werden.
-
-1. Lade die aktuelle `.ipk`-Datei der App aus dem **[Releases-Tab](https://github.com/Nicominecith/NicominecithTV/releases)** herunter.
-2. Aktiviere auf deinem LG Smart TV den **Developer Mode** (über die offizielle webOS Developer App).
-3. Verbinde deinen PC mit dem Fernseher und installiere die App entweder:
-   - Ganz bequem über den grafischen **[webOS Dev Manager](https://github.com/webosbrew/dev-manager-desktop)** oder
-   - Über die Kommandozeile mittels `ares-install`.
+> **Note on sign-in:** To show which emotes *you* own (and mark all others as locked), the app needs the `user:read:emotes` scope. Sign out and back in once after updating.
 
 ---
 
-## Sicherheit & Transparenz
+## Installing on LG webOS TVs
 
-Diese App ist zu **100% sicher und frei von Schadsoftware**. 
-- Der gesamte Quellcode ist offen in diesem Repository einsehbar.
-- Die App kommuniziert ausschließlich direkt mit den offiziellen APIs (kein versteckter Backend-Server, der Daten abgreift).
+The app is **completely free**.
+
+### Option A - Homebrew Channel (recommended, updates included)
+
+1. Open Homebrew Channel -> Settings -> *Repositories* -> *Add repository*.
+2. Enter: `https://raw.githubusercontent.com/Nicominecith/Nicominecithtv/main/repo/nicotv.repo.json`
+3. Install **Nicominecith TV** from the app list. Updates show up there as an "Update" button.
+
+You can also do step 1-2 from inside the app: Settings -> *Repositories* -> *Add to Homebrew Channel*.
+
+### Option B - manual
+
+1. Download the latest `.ipk` from the **[Releases tab](https://github.com/Nicominecith/Nicominecithtv/releases)**.
+2. Enable **Developer Mode** on your LG TV (official webOS Developer app).
+3. Connect your PC to the TV and install the app with the graphical **[webOS Dev Manager](https://github.com/webosbrew/dev-manager-desktop)** or with `ares-install` on the command line.
 
 ---
 
-## Repository-Struktur
+## Updates & repositories
+
+- The app checks for updates automatically on startup (at most every 6 hours; toggle under Settings -> *Automatic update check*) and manually via *System: Check for updates*. A newer version shows a dialog and a bell on the gear button.
+- Settings -> *Repositories* lists the update sources. Default: `https://raw.githubusercontent.com/Nicominecith/Nicominecithtv/main/repo/nicotv.repo.json`. You can add your own Homebrew Channel repository links (an `owner/repo` shorthand is also accepted).
+- The app cannot install itself: the update dialog opens Homebrew Channel, where you press "Update".
+- **Release workflow:** bump the version in `webos/` -> `python3 tools/build.py ipk` -> upload `dist/NicominecithTV_WebOS_based_TV.ipk` as a release asset (keep the file name, the repo links to it) -> commit and push `repo/`.
+
+---
+
+## Security & transparency
+
+This app is **100% safe and free of malware**.
+- The entire source code is open in this repository.
+- The app talks directly to the official APIs only (no hidden backend that collects data).
+
+---
+
+## Repository structure
 
 ```
-android/www/   Web-App für die Android-APK (index.html + Assets)
-webos/         Web-App + Metadaten für das webOS-IPK
-tools/build.py Build-Helfer (IPK + signierte APK)
+android/www/   Web app for the Android APK (index.html + assets)
+webos/         Web app + metadata for the webOS IPK
+repo/          Homebrew Channel repository (generated by the build)
+tools/build.py Build helper (IPK + signed APK)
 ```
 
-`android/www/index.html` und `webos/index.html` teilen sich denselben Code und unterscheiden sich lediglich im `<head>` (Viewport- und Plattform-Handling). Die Benutzeroberfläche ist auf Deutsch gehalten.
+`android/www/index.html` and `webos/index.html` share the same code and only differ in the `<head>` (viewport and platform handling). UI strings are written in German in the source; `i18n.js` translates them to English at runtime (default) unless German is selected.
 
 ---
 
-## Authentifizierung & Netzwerkzugriff
+## Authentication & network access
 
-Der Login erfolgt sicher über den offiziellen Twitch OAuth Device-Code-Flow (`id.twitch.tv`). Die App verbindet sich direkt mit folgenden Diensten:
-- **Twitch:** Helix API, GQL, Usher (Streams), IRC-Chat, Badges und Emote-CDN
+Sign-in uses the official Twitch OAuth device-code flow (`id.twitch.tv`). The app connects directly to:
+- **Twitch:** Helix API, GQL, Usher (streams), IRC chat, badges and emote CDN
 - **7TV:** `7tv.io`, `cdn.7tv.app`
 - **BetterTTV:** `api.betterttv.net`, `cdn.betterttv.net`
 - **Google Fonts:** `fonts.googleapis.com`
+- **GitHub (update check):** `raw.githubusercontent.com`
 
 ---
 
-## Build & Lokale Entwicklung
+## Build & local development
 
-Voraussetzung: Python 3. Für den APK-Build wird zusätzlich `openssl` im `PATH` benötigt.
+Requirement: Python 3. The APK build additionally needs `openssl` in your `PATH`.
 
-### webOS IPK erstellen
+### Build the webOS IPK
 ```bash
 python3 tools/build.py ipk
-# -> erzeugt die IPK im Ordner dist/
+# -> writes the IPK to dist/ and refreshes repo/nicotv.repo.json
 ```
 
-### Android APK erstellen
+### Build the Android APK
 ```bash
 python3 tools/build.py apk --base path/to/base.apk
-# -> erzeugt die signierte APK im Ordner dist/
+# -> writes the signed APK to dist/
 ```
 
-### Lokaler Test im Browser
-Die App kann über einen lokalen Webserver direkt im Browser getestet werden:
+### Test locally in the browser
 ```bash
 python3 -m http.server -d android/www
 ```
-*Füge `?m=phone` an die URL an, um das Smartphone-Layout zu erzwingen.*
+*Append `?m=phone` to the URL to force the phone layout.*
 
 ---
 
-## Lizenz
+## License
 
-Entwickelt von Nicominecith. Alle Rechte vorbehalten.
+Developed by Nicominecith. All rights reserved.

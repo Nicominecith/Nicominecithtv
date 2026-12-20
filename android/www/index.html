@@ -4,7 +4,7 @@ function land(){return screen.width>screen.height}
 function vw(){return tb?(land()?1280:900):(m?600:1920)}
 function cls(){if(tb)h.className="phone tablet"+(land()?" land":"");else if(m)h.className="phone"}
 cls();document.write('<meta id="vp" name="viewport" content="width='+vw()+', user-scalable=no">');
-if(tb){var f=function(){var e=document.getElementById("vp");if(e)e.setAttribute("content","width="+vw()+", user-scalable=no");cls()};window.addEventListener("resize",f);window.addEventListener("orientationchange",f)}})()</script><script src="adblock.js"></script><script src="qrcode.js"></script><title>Nicominecith TV</title>
+if(tb){var f=function(){var e=document.getElementById("vp");if(e)e.setAttribute("content","width="+vw()+", user-scalable=no");cls()};window.addEventListener("resize",f);window.addEventListener("orientationchange",f)}})()</script><script src="i18n.js"></script><script src="adblock.js"></script><script src="qrcode.js"></script><title>Nicominecith TV</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&display=swap">
 <style>
 *{box-sizing:border-box;margin:0}
@@ -94,7 +94,18 @@ input.btn{font-family:inherit}input.btn::placeholder{color:rgba(239,233,218,.55)
 .phone #hud{top:12px;padding:10px 18px;font-size:17px}.phone #hb{width:300px}
 .phone #dbox{width:94%;padding:22px 16px}.phone .u{font-size:16px;word-break:break-all}.phone .cd{font-size:48px;letter-spacing:5px}
 .phone #db .btn{font-size:16px;padding:9px 16px;margin:5px 4px}.phone #dt small{font-size:14px}
+#fbox{max-height:46vh;overflow-y:auto;text-align:left;padding:2px 2px 0}#fbox h4{margin:12px 6px 8px;font-size:.78em;letter-spacing:1px;text-transform:uppercase;opacity:.65;font-weight:700}#fbox h4:first-child{margin-top:2px}#fbox .btn{margin:0 8px 8px 0;padding:9px 18px;font-size:18px}#fbox input{display:block;width:96%;margin:0 0 10px;text-align:left;font-family:inherit}.phone #fbox{max-height:50vh}.phone #fbox .btn{font-size:14px;padding:7px 13px;margin:0 6px 6px 0}.phone #fbox input{width:100%;box-sizing:border-box}
 .phone #toast{padding:16px 24px;font-size:18px}
+#lvn{display:none;position:fixed;top:44px;right:56px;width:660px;max-width:calc(100% - 40px);z-index:190;pointer-events:none}
+#lvn .lv{display:flex;align-items:center;padding:20px 28px 20px 20px;border-radius:16px;background:rgba(34,34,38,.97);box-shadow:0 14px 44px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.09);opacity:0;-webkit-transform:translateY(-30px);transform:translateY(-30px);transition:opacity .4s ease,-webkit-transform .4s ease,transform .4s ease}
+#lvn .lv.in{opacity:1;-webkit-transform:none;transform:none}
+#lvn .av{width:88px;height:88px;border-radius:50%;flex:none;margin-right:22px;background:#4a4a52 center/cover no-repeat;color:#fff;font:800 40px/88px Sora,Arial,sans-serif;text-align:center;box-shadow:0 0 0 3px #e23a4a}
+#lvn .tx{min-width:0;flex:1}
+#lvn .nm{font-size:30px;line-height:1.25;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#lvn .nm b{font-weight:800}#lvn .nm span{font-weight:600;color:#ff6673}
+#lvn .ti{font-size:23px;margin-top:4px;color:#efe9da;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#lvn .gm{font-size:21px;margin-top:2px;color:rgba(239,233,218,.6);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.phone #lvn{top:12px;right:12px;left:12px;width:auto;max-width:none}.phone #lvn .lv{padding:12px 16px 12px 12px}.phone #lvn .av{width:56px;height:56px;margin-right:14px;font-size:26px;line-height:56px}.phone #lvn .nm{font-size:19px}.phone #lvn .ti{font-size:15px}.phone #lvn .gm{font-size:13px}
+
 
 .phone.land #main{padding:0 10px 40px}
 .phone.land .card{width:calc(25% - 12px)}.phone.land .card.hero{width:calc(50% - 12px)}.phone.land .card.cat{width:calc(16.66% - 12px)}.phone.land .card.set{width:calc(50% - 12px)}
@@ -175,6 +186,7 @@ body.perf *{-webkit-backdrop-filter:none!important;backdrop-filter:none!importan
 <div id="ov" class="glass"><div id="pt"><b id="pn"></b><span id="pi"></span></div>
 <div id="pb"><span class="btn f" tabindex="0" id="pfo">＋ Folgen</span><span class="btn f" tabindex="0" id="pf">☆ Favorit</span><span class="btn f" tabindex="0" id="pq">Qualität: Auto</span><span class="btn f" tabindex="0" id="pz">Timer: Aus</span><span class="btn f" tabindex="0" id="pch">Chat</span><span class="btn f" tabindex="0" id="pp">Chat: Rechts</span><span class="btn f" tabindex="0" id="rpb" style="display:none"></span><input id="mi" class="btn f" placeholder="Nachricht schreiben …" autocomplete="off"><span class="btn f" tabindex="0" id="pem" title="Emotes (E)">😀</span><span class="btn f" tabindex="0" id="psub">⭐ Sub</span><span class="btn f" tabindex="0" id="pmd" style="display:none">🛡 Mod</span><span class="btn f" tabindex="0" id="pv">Videos</span><span class="btn f vb" tabindex="0" id="ps">⏸ Pause</span><span class="btn f vb" tabindex="0" data-sk="-600">« 10 Min</span><span class="btn f vb" tabindex="0" data-sk="-60">‹ 1 Min</span><span class="btn f vb" tabindex="0" data-sk="60">1 Min ›</span><span class="btn f vb" tabindex="0" data-sk="600">10 Min »</span><span class="btn f" tabindex="0" id="pmn">⤵ Mini</span><span class="btn f" tabindex="0" id="pc">Schließen</span></div></div></div>
 <div id="dlg"><div id="dbox" class="glass"><div id="dt"></div><div id="db"></div></div></div>
+<div id="lvn"></div>
 <div id="toast" class="glass"></div>
 <div id="boot"><canvas></canvas><img src="logo.png"><b>NICOMINECITH TV</b><i></i></div>
 <div id="ban"></div>
@@ -187,16 +199,22 @@ var PH=/(^| )phone( |$)/.test(document.documentElement.className),$=function(s){
 lastS=null,retFocus=null,vs={},hudT,sf="all",me=null,isMod=false,selMode=false,dlgOpen=false,dlgRet=null,buf=[],room="",gl=0,G={s:{},b:{}},C={s:{},b:{}};
 var tok=LS.getItem("nct_tok")||"",ref=LS.getItem("nct_ref")||"",uid=LS.getItem("nct_uid")||"",favs=[];
 try{favs=JSON.parse(LS.getItem("nct_favs")||"[]")}catch(e){}
-var set={ab:1,bg:1,pos:"right",dock:0,cs:1,s7:1,bt:1,bm:0,bn:1,ar:1,lang:1,sf:1,so:0,mn:1,nt:1,hb:0,bw:[],pf:0,ig:[],cz:1,cb:1,dq:0,cp:1,afk:5,cpf:1};
+var set={ab:1,bg:1,pos:"right",dock:0,cs:1,s7:1,bt:1,bm:0,bn:1,ar:1,lang:1,sf:1,so:0,mn:1,nt:1,hb:0,bw:[],pf:0,ig:[],cz:1,cb:1,dq:0,cp:1,afk:5,cpf:1,ua:1,rp:[],ln:"en",ns:0};
 try{var so=JSON.parse(LS.getItem("nct_set")||"{}");for(var sk in so)set[sk]=so[sk]}catch(e){}
 var POSL=["right","left","bottom"],POSN={right:"Rechts",left:"Links",bottom:"Unten"};
 var SETS=[
+ {n:"Sprache",v:function(){return "\u200b"+(set.ln=="de"?"Deutsch · OK: English":"English · OK: Deutsch")},t:function(){set.ln=set.ln=="de"?"en":"de";saveSet();setTimeout(function(){location.reload()},150)}},
+ {n:"System: Nach Updates suchen",v:function(){return UPD?"🔔 Update "+UPD.v+" verfügbar – OK":"Version "+APPV+" · OK zum Prüfen"},t:function(){setTimeout(function(){checkUpd(1)},60)}},
+ {n:"Repositories",v:function(){return repos().length+" Quelle"+(repos().length>1?"n":"")+" · OK zum Verwalten"},t:function(){setTimeout(function(){repoView(0)},60)}},
+ {n:"Automatische Update-Suche",v:function(){return set.ua?"An (beim Start, max. alle 6 Std.)":"Aus"},t:function(){set.ua=set.ua?0:1}},
  {n:"Werbe- & Tracking-Blocker",v:function(){return set.ab?"An ("+((window.__adb&&window.__adb.blocked)||0)+" Anfragen blockiert)":"Aus"},t:function(){set.ab=set.ab?0:1}},
  {n:"Standard-Sprache (Live & Kategorien)",v:function(){return LANGS[set.lang][1]},t:function(){set.lang=(set.lang+1)%LANGS.length}},
  {n:"Zuletzt gesehen",v:function(){return "OK zum Leeren"},t:function(){LS.removeItem("nct_hist");toast("Verlauf geleert ✓")}},
  {n:"Soundeffekte",v:function(){return set.sf?"An":"Aus"},t:function(){set.sf=set.sf?0:1}},
  {n:"Zurück-Taste im Stream",v:function(){return set.mn?"Mini-Player":"Stream beenden"},t:function(){set.mn=set.mn?0:1}},
- {n:"Live-Hinweise für Favoriten",v:function(){return set.nt?"An":"Aus"},t:function(){set.nt=set.nt?0:1;NS=null;notif()}},
+ {n:"Live-Benachrichtigungen",v:function(){return set.nt?"An (gefolgte Kanäle)":"Aus"},t:function(){set.nt=set.nt?0:1;NS=null;notif()}},
+ {n:"Benachrichtigungs-Stil",v:function(){return ["Overlay (mit Profilbild)","Automatisch (LG-System, sonst Overlay)","Nur LG-System (nur Text)"][set.ns||0]},t:function(){set.ns=((set.ns||0)+1)%3}},
+ {n:"Live-Benachrichtigung testen",v:function(){return "Jetzt anzeigen"},t:function(){setTimeout(lvTest,60)}},
  {n:"Bots & !Befehle im Chat",v:function(){return set.hb?"Ausblenden":"Anzeigen"},t:function(){set.hb=set.hb?0:1}},
  {n:"Chat-Wortfilter",v:function(){return (set.bw||[]).length?(set.bw||[]).length+" Wörter":"Aus"},t:function(){wordDlg()}},
  {n:"Chat-Textgröße",v:function(){return ["Klein","Normal","Groß"][set.cz]},t:function(){set.cz=(set.cz+1)%3;applySet()}},
@@ -265,7 +283,7 @@ function load(){updLg();lastS=null;sub="";["live","cat","fav","follow","hist","s
  else if(!tok)msg("Hier brauche ich kurz dein Twitch-Konto 💜<br>Das dauert nur 20 Sekunden per Handy.",1);
  else(uid?Promise.resolve():hx("users").then(function(r){uid=r.data[0].id;LS.setItem("nct_uid",uid)})).then(function(){return hx("streams/followed?first=30&user_id="+uid)}).then(function(r){render(r.data.map(function(x){return live({login:x.user_login,name:x.user_name,viewers:x.viewer_count,game:x.game_name,title:x.title},1)}),"Keiner deiner gefolgten Kanäle ist live.")},function(){if(tok)msg("Fehler beim Laden.")})}
 /* Einstellungen */
-function settings(idx){updLg();grid.innerHTML="";var l=SETS.map(function(s){return {set:s,big:1,name:s.n,line:s.v()}});
+function settings(idx){sub="";updLg();grid.innerHTML="";var l=SETS.map(function(s){return {set:s,big:1,name:s.n,line:s.v()}});
  l.push({acct:1,big:1,name:"Konto – (neu) anmelden",line:me?"@"+me.login+" · Schreiben "+(can("chat:edit")?"✓":"✗")+" · Mod "+(can("moderator:manage:banned_users")?"✓":"✗"):(tok?"Angemeldet":"Nicht angemeldet")+" – OK zum Anmelden"});
  if(tok)l.push({out:1,big:1,name:"Abmelden",line:"Konto von diesem TV trennen"});
  l.forEach(card);var c=grid.children[idx||0];if(c)c.focus()}
@@ -333,22 +351,30 @@ function streamList(g,fi){SV.g=g;SV.tag="";SV.items=[];SV.more=0;SV.cur="";SV.nx
 function moreStreams(){if(!SV.nx||!SV.cur)return;toast("Lade mehr …");var n=grid.querySelectorAll(".card").length-1;
  SV.nx(SV.cur).then(function(o){SV.items=SV.items.concat(o.l);SV.sort();SV.cur=o.c;SV.more=o.m&&!!o.c;renderStreams(-1,n)}).catch(function(){toast("Mehr konnte nicht geladen werden")})}
 function updLg(){var e=$("#lgn");if(!e)return;e.textContent="";if(!tok){e.textContent="🔑 Anmelden";return}var pc=(LS.getItem("nct_pic")||"").split("|"),p=(me&&me.pic)||(pc[0]&&pc[0]==uid?pc.slice(1).join("|"):"");if(p){var im=document.createElement("img");im.className="av";im.onerror=function(){if(this.parentNode)this.parentNode.removeChild(this)};im.src=p;e.appendChild(im)}e.appendChild(document.createTextNode(me?me.login:"Konto"))}
-function sortDlg(){dlg("Sortieren nach",SORTS.map(function(s,i){return [(set.so==i?"✓ ":"")+s[1],function(){set.so=i;saveSet();closeDlg();streamList(SV.g,0)}]}).concat([["Abbrechen",closeDlg]]))}
-function filterDlg(){var q=function(v){return esc(v).replace(/"/g,"&quot;")},st="margin:8px 0 16px;width:92%;text-align:center;font-family:inherit";
- dlg('Filter<small>Nach Tags filtern (mit Komma trennen)<br><input id="ftag" class="btn f" placeholder="Tags suchen …" value="'+q(SV.ct.join(", "))+'" style="'+st+'"><br>Nach Sprache filtern<br><input id="flang" class="btn f" placeholder="Sprachen suchen …" value="'+q(set.lang?LANGS[set.lang][1]:"")+'" style="'+st+'"></small>',
- [["Anwenden",function(){var tv=$("#ftag").value,lv=$("#flang").value.toLowerCase().replace(/^\s+|\s+$/g,"");
-   SV.ct=tv.split(",").map(function(x){return x.replace(/^\s+|\s+$/g,"")}).filter(function(x){return x});
-   if(!lv||/^alle/.test(lv))set.lang=0;else{var ix=-1;LANGS.forEach(function(x,i){if(i&&ix<0&&(x[1].toLowerCase().indexOf(lv)>-1||x[0].toLowerCase()==lv))ix=i});if(ix<0)return toast("Diese Sprache kenne ich nicht");set.lang=ix}
-   saveSet();closeDlg();streamList(SV.g,2)}],
-  ["Zurücksetzen",function(){SV.ct=[];set.lang=0;set.so=0;saveSet();closeDlg();streamList(SV.g,2)}],["Abbrechen",closeDlg]]);$("#ftag").focus()}
+function sortDlg(){var IC=["⬇","⬆","🕒","✨"];dlg("Sortieren nach",SORTS.map(function(s,i){return [IC[i]+"  "+s[1]+(set.so==i?"  ✓":""),function(){set.so=i;saveSet();closeDlg();streamList(SV.g,0)}]}).concat([["#  Filter",function(){closeDlg();filterDlg()}],["Abbrechen",closeDlg]]))}
+function filterDlg(){var cnt={},pl=set.lang,lb=[],tb=[];
+ SV.items.forEach(function(x){x.t.forEach(function(n){cnt[n]=(cnt[n]||0)+1})});
+ var tg=Object.keys(cnt).sort(function(a,b){return cnt[b]-cnt[a]}).slice(0,16);
+ dlg("<b>🔎 Filter</b>",[["Anwenden",function(){SV.ct=ps();set.lang=pl;saveSet();closeDlg();streamList(SV.g,1)}],
+  ["Zurücksetzen",function(){SV.ct=[];set.lang=0;saveSet();closeDlg();streamList(SV.g,1)}],["Abbrechen",closeDlg]]);
+ $("#dbox").className="glass emo";
+ var bx=document.createElement("div"),inp=document.createElement("input");bx.id="fbox";
+ function ps(){return inp.value.split(",").map(function(x){return x.replace(/^\s+|\s+$/g,"")}).filter(function(x){return x})}
+ function has(n){return ps().some(function(x){return x.toLowerCase()==n.toLowerCase()})}
+ function sync(){tb.forEach(function(b){b.className="btn f"+(has(b._n)?" on":"")})}
+ function head(t){var h=document.createElement("h4");h.textContent=t;bx.appendChild(h)}
+ function mk(t,on,fn){var b=document.createElement("div");b.className="btn f"+(on?" on":"");b.tabIndex=0;b.textContent=t;b._fn=fn;bx.appendChild(b);return b}
+ head("Sprache");
+ LANGS.forEach(function(x,i){lb.push(mk(x[1],pl==i,function(){pl=i;lb.forEach(function(b,j){b.className="btn f"+(j==pl?" on":"")})}))});
+ head("Tags");
+ inp.className="btn f";inp.placeholder="Tags suchen (mit Komma trennen) …";inp.value=SV.ct.join(", ");inp.setAttribute("autocomplete","off");inp.addEventListener("input",sync);bx.appendChild(inp);
+ tg.forEach(function(n){var b=mk("# "+n,has(n),function(){var a=ps(),i=a.map(function(x){return x.toLowerCase()}).indexOf(n.toLowerCase());if(i>-1)a.splice(i,1);else a.push(n);inp.value=a.join(", ");sync()});b._n=n;tb.push(b)});
+ var d=$("#db");d.insertBefore(bx,d.firstChild);var f=lb[pl]||lb[0];if(f)f.focus()}
 function renderStreams(fi,fc){grid.innerHTML="";var cs=document.createElement("div"),cnt={};cs.className="chips";
  function chip(t,on,fn){var b=document.createElement("div");b.className="btn f"+(on?" on":"");b.tabIndex=0;b.textContent=t;b._fn=fn;cs.appendChild(b)}
- chip("⇅ "+(SORTS[set.so]||SORTS[0])[1],0,sortDlg);
- chip("🌍 "+LANGS[set.lang][1],0,function(){set.lang=(set.lang+1)%LANGS.length;saveSet();streamList(SV.g,1)});
- chip("🔎 Filter"+(SV.ct.length?" ("+SV.ct.length+")":""),SV.ct.length>0,filterDlg);
- chip("Alle Tags",!SV.tag,function(){SV.tag="";renderStreams(3)});
- SV.items.forEach(function(x){x.t.forEach(function(n){cnt[n]=(cnt[n]||0)+1})});
- Object.keys(cnt).sort(function(a,b){return cnt[b]-cnt[a]}).slice(0,10).forEach(function(n,i){chip("# "+n,SV.tag==n,function(){SV.tag=n;renderStreams(i+4)})});
+ chip("⇅ Sortieren",0,sortDlg);
+ var nf=(set.lang?1:0)+SV.ct.length;
+ chip("🔎 Filter"+(nf?" ("+nf+")":""),nf>0,filterDlg);
  chip("🎲 Zufall",0,function(){var l=SV.items;if(!l.length)return toast("Gerade ist nichts live …");open(l[Math.floor(Math.random()*l.length)],false)});
  if(SV.g)chip(isFc(SV.g)?"★ Gemerkt":"☆ Merken",isFc(SV.g),function(){togFc(SV.g);renderStreams(-1)});
  if(SV.g)chip("🎬 Clips",0,function(){$("#sub").textContent=SV.g.name;clipsView({game:SV.g},function(){sub="game";renderStreams(-1)})});
@@ -551,7 +577,7 @@ function pill(){var ch=$("#ch"),up=ch.scrollHeight-ch.scrollTop-ch.clientHeight>
 function chScroll(d){var ch=$("#ch");ch.scrollTop+=d*Math.round(ch.clientHeight*.6);pill()}
 function chDown(){var ch=$("#ch");ch.scrollTop=ch.scrollHeight;pill()}
 var mini=false,rt=0,retryFn=null;
-var APPV="2.16.3",perfOn=false,PQ=[],PT=0;
+var APPV="2.19.0",perfOn=false,PQ=[],PT=0;
 function sx(t){var sm={"/shrug":"¯\\_(ツ)_/¯","/tableflip":"(╯°□°)╯︵ ┻━┻","/unflip":"┬─┬ ノ( ゜-゜ノ)","/lenny":"( ͡° ͜ʖ ͡°)"},w=t.split(/\s+/)[0].toLowerCase();if(sm[w])return (t.substring(w.length).replace(/^\s+/,"")+" "+sm[w]).replace(/^\s+/,"");if(w=="/roll"){var n=Math.max(2,Math.min(1000,+t.split(/\s+/)[1]||100));return "🎲 "+(me?me.login:"")+" würfelt "+(1+Math.floor(Math.random()*n))+" (1-"+n+")"}return t}
 function perfCalc(){return set.pf==1||(!set.pf&&((navigator.deviceMemory&&navigator.deviceMemory<=3)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=4)))}
 function pushMsg(d){PQ.push(d);if(!PT)PT=setTimeout(flushMsg,perfOn?250:100)}
@@ -625,8 +651,36 @@ function posMap(){try{return JSON.parse(LS.getItem("nct_pos")||"{}")}catch(e){re
 function savePos(v){if(!cur||!cur.vod||Date.now()-spT<8000||!v.currentTime)return;spT=Date.now();var m=posMap();if(v.duration&&v.currentTime>v.duration-60)delete m[cur.vod];else m[cur.vod]=Math.floor(v.currentTime);var k=Object.keys(m);if(k.length>60)delete m[k[0]];LS.setItem("nct_pos",JSON.stringify(m))}
 function resumePos(v){if(!vod||!cur||!cur.vod)return;var p=posMap()[cur.vod];if(p>30&&(!v.duration||p<v.duration-60)){v.currentTime=p;toast("Weiter bei "+tf2(p)+" ⏩")}}
 function dq(){var k=["","chunked","720p","480p","360p"][set.dq||0];if(!k||vod||!vars.length||(cur&&cur.clip))return;for(var i=0;i<vars.length;i++){if(String(vars[i].n).indexOf(k)==0){qi=i;$("#pq").textContent="Qualität: "+vars[i].n;var v=$("#v");v.src=vars[i].u;if(v.play)v.play();return}}}
-function notif(){if(!set.nt||!favs.length)return;gql("{users(logins:"+JSON.stringify(favs.map(function(x){return String(x).toLowerCase()}).slice(0,35))+"){login displayName stream{id}}}").then(function(r){var n={},fr=[];(r.data.users||[]).forEach(function(u){if(u&&u.stream){n[u.login]=1;if(NS&&!NS[u.login])fr.push(u.displayName)}});NS=n;if(fr.length){snd("open");toast("🔴 "+fr.slice(0,3).join(", ")+(fr.length>1?" sind":" ist")+" jetzt live!")}}).catch(function(){})}
-setTimeout(notif,8000);setInterval(notif,180000);
+/* Live-Benachrichtigungen: gefolgte Kanäle (Helix streams/followed), Overlay oben rechts oder LG-System-Toast */
+var NSU=null,lvBusy=0,lvQ=[],lvShow=0,lvT1=0,lvT2=0,lvNs=function(s){return window.NctTr?window.NctTr(s):s};
+function lvDone(){try{return JSON.parse(LS.getItem("nct_lvs")||"[]")}catch(e){return []}}
+function lvMark(ids){var l=lvDone();ids.forEach(function(i){if(l.indexOf(i)<0)l.push(i)});try{LS.setItem("nct_lvs",JSON.stringify(l.slice(-80)))}catch(e){}}
+function notif(){if(!set.nt||!tok||lvBusy)return;lvBusy=1;
+ (uid?Promise.resolve():hx("users").then(function(r){uid=r.data[0].id;LS.setItem("nct_uid",uid)}))
+ .then(function(){if(NSU!==uid){NS=null;NSU=uid}return hx("streams/followed?first=100&user_id="+uid)})
+ .then(function(r){if(!r||!r.data)throw 0;var cur={},fr=[],done=lvDone();
+  r.data.forEach(function(x){cur[x.user_login]=x.id;if(NS&&NS[x.user_login]!==x.id&&done.indexOf(x.id)<0)fr.push(x)});
+  lvMark(r.data.map(function(x){return x.id}));NS=cur;if(fr.length)lvFresh(fr)})
+ .catch(function(){}).then(function(){lvBusy=0})}
+function lvFresh(fr){var lg=fr.slice(0,6).map(function(x){return x.user_login}),pics={},go=function(){fr.slice(0,6).forEach(function(x){lvQ.push({login:x.user_login,name:x.user_name,title:x.title||"",game:x.game_name||"",pic:pics[x.user_login]||""})});lvNext()};
+ gql("{users(logins:"+JSON.stringify(lg)+"){login profileImageURL(width:70)}}").then(function(r){((r.data&&r.data.users)||[]).forEach(function(u){if(u)pics[u.login.toLowerCase()]=u.profileImageURL})}).catch(function(){}).then(go)}
+function lvNext(){if(lvShow||!lvQ.length)return;lvShow=1;var it=lvQ.shift(),m=set.ns==null?0:set.ns;
+ var ov=function(){lvOverlay(it)};if(m==0)return ov();
+ lvNative(it,function(ok){if(ok){snd("open");lvT2=setTimeout(function(){lvShow=0;lvNext()},5000)}else if(m==1)ov();else{lvShow=0;toast("Systemhinweise nicht verfügbar");lvNext()}})}
+function lvNative(it,cb){try{var b=new PalmServiceBridge(),d=0,fin=function(o){if(d)return;d=1;cb(o)},t=function(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")};
+ b.onservicecallback=function(s){var o=0;try{o=JSON.parse(s).returnValue===true}catch(e){}fin(o)};
+ b.call("luna://com.webos.notification/createToast",JSON.stringify({sourceId:"com.nico.nicotv",message:"<h3>"+t(it.name)+" "+lvNs("ist jetzt live")+"</h3>"+t((it.game?it.game+" – ":"")+it.title).slice(0,90)}));setTimeout(function(){fin(0)},2500)}catch(e){cb(0)}}
+function lvOverlay(it){var box=$("#lvn");clearTimeout(lvT1);clearTimeout(lvT2);box.innerHTML="";
+ var c=document.createElement("div"),av=document.createElement("div"),tx=document.createElement("div"),n=document.createElement("div"),b=document.createElement("b"),s=document.createElement("span"),t=document.createElement("div"),g=document.createElement("div");
+ c.className="lv";av.className="av";if(it.pic)av.style.backgroundImage="url("+it.pic+")";else av.textContent=(it.name||"?").charAt(0).toUpperCase();
+ tx.className="tx";n.className="nm";b.textContent=it.name;s.textContent=" "+lvNs("ist jetzt live");n.appendChild(b);n.appendChild(s);
+ t.className="ti";t.textContent=it.title||"";g.className="gm";g.textContent=it.game||lvNs("Kein Spiel");
+ tx.appendChild(n);if(it.title)tx.appendChild(t);tx.appendChild(g);c.appendChild(av);c.appendChild(tx);box.appendChild(c);box.style.display="block";
+ snd("open");setTimeout(function(){c.className="lv in"},40);
+ lvT1=setTimeout(function(){c.className="lv"},6400);
+ lvT2=setTimeout(function(){box.style.display="none";box.innerHTML="";lvShow=0;setTimeout(lvNext,300)},6900)}
+function lvTest(){lvQ.push({login:"test",name:(me&&me.login)||"Nicominecith",title:"Beispiel-Stream: Jetzt gehts los!",game:"Just Chatting",pic:(me&&me.pic)||"logo.png"});lvNext()}
+setTimeout(notif,8000);setInterval(notif,60000);
 function clipBack(){CL.ret?CL.ret():load()}
 function clipsView(src,ret){sub="clips";CL.src=src;if(ret)CL.ret=ret;CL.items=[];$("#sub").textContent="Clips: "+(src.game?src.game.name:src.name);msg("Ich suche die besten Clips für dich …");
  var P=CPN[set.cp==null?1:set.cp],ft="edges{node{slug title viewCount durationSeconds thumbnailURL createdAt broadcaster{displayName login}}}",
@@ -713,7 +767,7 @@ document.addEventListener("keydown",function(e){var k=e.keyCode,pl=($("#player")
  if(k==67&&!inp&&pl){act($("#pch"));return}
  if(k==69&&!inp&&pl&&!vod){act($("#pem"));return}
  if(back){e.preventDefault();if(pl){if(inp){a.blur();return}return set.mn?minimize():closePlayer()}
-  if(sub=="clips")return clipBack();if(sub=="vid"||sub=="game"){if(lastS){sub="search";$("#sub").textContent="Suche: "+lastS.q;return renderSearch()}return load()}
+  if(sub=="rp")return settings(0);if(sub=="clips")return clipBack();if(sub=="vid"||sub=="game"){if(lastS){sub="search";$("#sub").textContent="Suche: "+lastS.q;return renderSearch()}return load()}
   if(tab!="live"||$("#search").value||sub=="search"){$("#search").value="";tab="live";load()}else if(window.NctApp)NctApp.exit();else window.close&&window.close()}});
 document.addEventListener("input",function(e){if(e.target.id=="mi")showOv(5000)});
 document.addEventListener("click",function(e){var t=e.target;if(t.id=="cdn"){chDown();return}if(t.id=="mcl"){closePlayer();return}if(mini&&$("#player").contains(t)){expandMini();return}
@@ -737,6 +791,47 @@ function pfFlush(){PFT=0;var ids=PFQ.splice(0,30);if(!ids.length)return;
  if(PFQ.length)PFT=setTimeout(pfFlush,400)}
 
 function afkMsgDlg(){var q=esc(set.am||"").replace(/"/g,"&quot;");dlg('AFK-Nachricht<small>Dieser Text erscheint groß auf dem AFK-Bildschirm (leer = „AFK“)<br><input id="fam" class="btn f" maxlength="40" placeholder="z. B. Bin gleich zurück ☕" value="'+q+'" style="margin:8px 0 16px;width:92%;text-align:center;font-family:inherit"></small>',[["Speichern",function(){set.am=$("#fam").value.replace(/^\s+|\s+$/g,"");saveSet();closeDlg();toast("AFK-Nachricht gespeichert ✓")}],["Zurücksetzen",function(){set.am="";saveSet();closeDlg();toast("AFK-Nachricht zurückgesetzt")}],["Abbrechen",closeDlg]]);$("#fam").focus()}
+
+/* Updates & Repositories (Homebrew-Channel-Repo-Format) */
+var HBC="org.webosbrew.hbchannel",PID="com.nico.nicotv",DREPO="https://raw.githubusercontent.com/Nicominecith/Nicominecithtv/main/repo/nicotv.repo.json",UPD=null,chkBusy=0;
+try{UPD=JSON.parse(LS.getItem("nct_upd")||"null")}catch(e){}
+function repos(){var r=set.rp;return r&&r.length?r:[DREPO]}
+function vcmp(a,b){a=String(a||"0").replace(/^v/i,"").split(".");b=String(b||"0").replace(/^v/i,"").split(".");for(var i=0,n=Math.max(a.length,b.length);i<n;i++){var x=parseInt(a[i],10)||0,y=parseInt(b[i],10)||0;if(x!=y)return x>y?1:-1}return 0}
+function absUrl(u,b){try{return new URL(u,b).href}catch(e){return u}}
+function tmo(p,ms){return new Promise(function(ok,no){var t=setTimeout(function(){no(new Error("timeout"))},ms);p.then(function(v){clearTimeout(t);ok(v)},function(e){clearTimeout(t);no(e)})})}
+function getJ(u){return tmo(fetch(u,{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}),12000)}
+function repoPkg(url){return getJ(url).then(function(j){var l=(j&&j.packages)||[],p=null;l.forEach(function(x){if(x&&x.id==PID)p=x});if(!p)return null;if(p.manifest){p.manifest._base=url;return p.manifest}
+  if(p.manifestUrl)return getJ(p.manifestUrl).then(function(m){m._base=p.manifestUrl;return m});return null}).then(function(m){if(m)m._repo=url;return m})}
+function updBadge(){var b=$('[data-tab="set"]');if(b)b.textContent=UPD?"⚙ 🔔":"⚙"}
+function checkUpd(manual){if(chkBusy)return;chkBusy=1;if(manual)toast("Suche nach Updates …");
+ var rs=repos(),best=null,ok=0,i=0;
+ function fin(){chkBusy=0;try{LS.setItem("nct_uc",Date.now())}catch(e){}
+  if(!ok){if(manual)toast("Keine Verbindung zum Repository");return}
+  if(best){UPD={v:best.version,u:absUrl(best.ipkUrl||"",best._base),r:best._repo};try{LS.setItem("nct_upd",JSON.stringify(UPD))}catch(e){}updBadge();
+   if(manual||LS.getItem("nct_ud")!=UPD.v){try{LS.setItem("nct_ud",UPD.v)}catch(e){}if(!dlgOpen&&$("#player").style.display!="block")updDlg();else if(manual)toast("Update "+UPD.v+" verfügbar")}}
+  else{UPD=null;try{LS.removeItem("nct_upd")}catch(e){}updBadge();if(manual)toast("Du hast die neueste Version ✓ ("+APPV+")")}}
+ function next(){if(i>=rs.length)return fin();repoPkg(rs[i++]).then(function(m){ok++;if(m&&m.version&&vcmp(m.version,APPV)>0&&(!best||vcmp(m.version,best.version)>0))best=m},function(){}).then(next)}
+ next()}
+function updDlg(){if(!UPD)return;dlg('<b>🔔 Neues Update: '+esc(UPD.v)+'</b><small style="display:block;font-size:.8em;line-height:1.6">Installiert: '+esc(APPV)+'<br>Aktualisieren: Homebrew Channel öffnen → „Nicominecith TV“ → Update.</small>',
+ [["Homebrew Channel öffnen",function(){closeDlg();hbLaunch({})}],["Download-QR",function(){closeDlg();setTimeout(updQr,60)}],["Später",closeDlg]])}
+function updQr(){if(!UPD)return;dlg('<b>IPK-Download '+esc(UPD.v)+'</b><small style="display:block;font-size:.7em">QR mit dem Handy scannen</small>'+qrHtml(UPD.u),[["Zurück",function(){closeDlg();setTimeout(updDlg,60)}]])}
+function hbLaunch(p,okMsg){try{var b=new PalmServiceBridge();b.onservicecallback=function(s){try{if(JSON.parse(s).returnValue===false)toast("Homebrew Channel nicht gefunden")}catch(e){}};b.call("luna://com.webos.applicationManager/launch",JSON.stringify({id:HBC,params:p||{}}));if(okMsg)toast(okMsg)}catch(e){toast("Nur auf dem LG-Fernseher möglich")}}
+function repoView(idx){sub="rp";$("#sub").textContent="Einstellungen › Repositories";grid.innerHTML="";
+ var l=[{big:1,name:"← Zurück",line:"Zu den Einstellungen",f:function(){settings(1)}}];
+ repos().forEach(function(u,i){l.push({big:1,name:"📦 "+(u==DREPO?"Nicominecith TV (Standard)":"Eigenes Repository"),line:u,f:function(){repoDlg(i)}})});
+ l.push({big:1,name:"＋ Repository hinzufügen",line:"Link zu einer Homebrew-Channel-Repo-Datei (.json)",f:addRepoDlg});
+ l.push({big:1,name:"Im Homebrew Channel hinzufügen",line:"Öffnet dort „Repository hinzufügen“ mit dem Standard-Link",f:function(){hbLaunch({launchMode:"addRepository",url:DREPO},"Homebrew Channel wird geöffnet …")}});
+ l.push({big:1,name:"Homebrew Channel öffnen",line:"Homebrew-App-Store des Fernsehers",f:function(){hbLaunch({})}});
+ l.push({big:1,name:"Jetzt nach Updates suchen",line:UPD?"🔔 Update "+UPD.v+" verfügbar":"Version "+APPV,f:function(){checkUpd(1)}});
+ l.forEach(function(it,i){card(it,i);grid.lastChild._fn=it.f});var c=grid.children[idx||0];if(c)c.focus()}
+function repoDlg(i){var u=repos()[i];dlg('Repository<small style="display:block;font-size:.6em;word-break:break-all">'+esc(u)+'</small>',[["Entfernen",function(){var r=repos().slice();r.splice(i,1);set.rp=r;saveSet();closeDlg();repoView(Math.min(i+1,r.length));toast("Entfernt ✓")}],
+ ["Im Homebrew Channel hinzufügen",function(){closeDlg();hbLaunch({launchMode:"addRepository",url:u},"Homebrew Channel wird geöffnet …")}],["Abbrechen",closeDlg]])}
+function addRepoDlg(){dlg('Repository hinzufügen<small>Link zur .json-Datei oder GitHub-Kurzform „name/repo“<br><input id="frp" class="btn f" placeholder="https://…/nicotv.repo.json" style="margin:8px 0 16px;width:92%;text-align:center;font-family:inherit"></small>',
+ [["Hinzufügen",function(){var v=$("#frp").value.replace(/^\s+|\s+$/g,"");if(/^[\w.-]+\/[\w.-]+$/.test(v))v="https://raw.githubusercontent.com/"+v+"/main/repo/nicotv.repo.json";
+  if(!/^https:\/\//.test(v))return toast("Bitte einen https-Link eingeben");if(repos().indexOf(v)>-1)return toast("Schon vorhanden");
+  toast("Prüfe …");getJ(v).then(function(j){if(!j||!j.packages)throw 0;var r=repos().slice();r.push(v);set.rp=r;saveSet();closeDlg();repoView(r.length);toast("Hinzugefügt ✓")},function(){toast("Kein gültiges Repository")})}],["Abbrechen",closeDlg]]);$("#frp").focus()}
+function updInit(){if(UPD&&vcmp(UPD.v,APPV)<=0){UPD=null;try{LS.removeItem("nct_upd")}catch(e){}}updBadge();
+ setTimeout(function(){var last=0;try{last=+LS.getItem("nct_uc")||0}catch(e){}if(set.ua&&(Date.now()-last>216e5||UPD))checkUpd(0)},6000)}
 /* Emote-Menü: Twitch + 7TV + BetterTTV (7TV/BTTV folgen den Einstellungen) */
 var EMT="tw",EMQ="",TW={room:"",g:[],c:[],u:[],ok:0,own:0};
 function twE(a){return (a||[]).map(function(e){return {n:e.name,id:e.id,t:e.emote_type,tr:e.tier,u:"https://static-cdn.jtvnw.net/emoticons/v2/"+e.id+"/default/dark/2.0"}})}
@@ -847,7 +942,7 @@ function gn(){var n=parseInt($("#bnum").value,10);return Math.min(BN,Math.max(1,
 function bootDlg(){dlg('Boot-Animation Nummer (1–500)<small><input id="bnum" class="btn f" type="number" min="1" max="500" value="'+set.bn+'" style="margin:18px 0 0;width:220px;text-align:center;font-family:inherit"></small>',
  [["Speichern",function(){var n=gn();set.bn=n;set.bm=1;saveSet();closeDlg();toast("Feste Boot-Animation: #"+n);settings(0)}],["Vorschau",function(){boot(gn())}],["Abbrechen",closeDlg]]);$("#bnum").focus()}
 $("#ch").addEventListener("scroll",pill);$("#mi").addEventListener("input",cmdHint);applySet();if(tok)validate();
-load();oUpd();setTimeout(function(){toast("Willkommen bei Nicominecith TV 👋")},3600);if(set.bm!=2)boot(bootNum());
+load();oUpd();setTimeout(function(){toast("Willkommen bei Nicominecith TV 👋")},3600);if(set.bm!=2)boot(bootNum());updInit();
 
 })();
 </script></body></html>

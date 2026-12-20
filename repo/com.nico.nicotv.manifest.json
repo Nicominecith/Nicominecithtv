@@ -1,0 +1,15 @@
+{
+  "id": "com.nico.nicotv",
+  "version": "2.19.0",
+  "type": "web",
+  "title": "Nicominecith TV",
+  "appDescription": "Lean Twitch client for the TV (chat, 7TV/BetterTTV emotes, mod tools)",
+  "iconUri": "https://raw.githubusercontent.com/Nicominecith/Nicominecithtv/main/webos/largeIcon.png",
+  "sourceUrl": "https://github.com/Nicominecith/Nicominecithtv",
+  "rootRequired": false,
+  "ipkUrl": "https://github.com/Nicominecith/Nicominecithtv/releases/latest/download/NicominecithTV_WebOS_based_TV.ipk",
+  "ipkSize": 282474,
+  "ipkHash": {
+    "sha256": "44d927115293fe74c812f14124132fe4e22ac0df89d84674701343116473d85e"
+  }
+}

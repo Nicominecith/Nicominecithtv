@@ -4,16 +4,21 @@
   python3 tools/build.py ipk
   python3 tools/build.py apk --base path/to/original-NicoTV.apk
 
-ipk: packages ./webos into a webOS .ipk (pure Python, no SDK needed).
+ipk: packages ./webos into a webOS .ipk (pure Python, no SDK needed)
+     and updates repo/nicotv.repo.json (Homebrew Channel repository + update source).
 apk: takes an existing NicoTV APK (the Android WebView shell), swaps in
      ./android/www as assets/www, and signs
      it with a v1 (JAR) signature using OpenSSL. Needs `openssl` in PATH.
      The key is generated once into tools/key.pem + cert.pem (git-ignored).
 """
-import argparse, base64, hashlib, io, os, struct, subprocess, tarfile, zipfile
+import argparse, base64, hashlib, io, json, os, struct, subprocess, tarfile, zipfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIST = os.path.join(ROOT, "dist")
+
+GH = "Nicominecith/Nicominecithtv"
+RAW = "https://raw.githubusercontent.com/" + GH + "/main"
+IPK_ASSET = "NicominecithTV_WebOS_based_TV.ipk"
 
 def b64(b): return base64.b64encode(b).decode()
 
@@ -46,9 +51,26 @@ def build_ipk():
     ctrl = tar_gz([("./control", os.path.join(w, "control"))])
     ver = [l.split(":")[1].strip() for l in open(os.path.join(w, "control")) if l.startswith("Version:")][0]
     os.makedirs(DIST, exist_ok=True)
-    out = os.path.join(DIST, "com_nico_nicotv_%s_all.ipk" % ver.replace(".", "_"))
-    open(out, "wb").write(b"!<arch>\n" + ar_member("debian-binary", b"2.0\n") + ar_member("control.tar.gz", ctrl) + ar_member("data.tar.gz", data))
+    out = os.path.join(DIST, IPK_ASSET)
+    blob = b"!<arch>\n" + ar_member("debian-binary", b"2.0\n") + ar_member("control.tar.gz", ctrl) + ar_member("data.tar.gz", data)
+    open(out, "wb").write(blob)
     print("wrote", out)
+    write_repo(ver, blob)
+
+def write_repo(ver, blob):
+    """Write repo/nicotv.repo.json in Homebrew Channel format (version, size and SHA-256 of the freshly built IPK)."""
+    ai = json.load(open(os.path.join(ROOT, "webos", "appinfo.json")))
+    man = {"id": ai["id"], "version": ver, "type": "web", "title": ai["title"],
+           "appDescription": "Lean Twitch client for the TV (chat, 7TV/BetterTTV emotes, mod tools)",
+           "iconUri": RAW + "/webos/largeIcon.png", "sourceUrl": "https://github.com/" + GH,
+           "rootRequired": False, "ipkUrl": "https://github.com/%s/releases/latest/download/%s" % (GH, IPK_ASSET),
+           "ipkSize": len(blob), "ipkHash": {"sha256": hashlib.sha256(blob).hexdigest()}}
+    repo = {"paging": {"page": 1, "count": 1, "maxPage": 1, "itemsTotal": 1},
+            "packages": [{"id": ai["id"], "title": ai["title"], "iconUri": man["iconUri"], "manifest": man}]}
+    os.makedirs(os.path.join(ROOT, "repo"), exist_ok=True)
+    json.dump(repo, open(os.path.join(ROOT, "repo", "nicotv.repo.json"), "w"), indent=2)
+    json.dump(man, open(os.path.join(ROOT, "repo", "com.nico.nicotv.manifest.json"), "w"), indent=2)
+    print("wrote repo/nicotv.repo.json (Version %s)" % ver)
 
 def wrap(line):
     b = line.encode(); o = []; first = True
