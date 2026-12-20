@@ -122,24 +122,25 @@ input.btn{font-family:inherit}input.btn::placeholder{color:rgba(239,233,218,.55)
 #player.mini #mcl{display:block}.phone #player.mini{width:300px;height:170px}
 #cdn{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);display:none;z-index:4;padding:12px 28px;font-size:22px;background:rgba(179,32,47,.95);cursor:pointer}
 .m.ev{background:rgba(145,70,255,.28);border-left:4px solid #e23a4a;border-radius:10px}.m.me{background:rgba(226,58,74,.32)}
-#ban{display:none;position:fixed;left:0;top:0;width:100%;height:100%;z-index:150;overflow:hidden}#ban.on{display:block}
-#ban .bx{position:absolute;left:0;top:0;width:100%;height:100%;background:radial-gradient(circle at 50% 58%,rgba(120,0,15,.93),rgba(8,0,3,.97) 70%);animation:bshake .5s .55s,bfade .5s 4.3s forwards}
-#ban .bf{position:absolute;left:0;top:0;width:100%;height:100%;background:#fff;opacity:0;animation:bflash .5s .55s}
-#ban .br{position:absolute;left:50%;top:58%;width:10vmin;height:10vmin;margin:-5vmin 0 0 -5vmin;border:1.2vmin solid #e23a4a;border-radius:50%;opacity:0;animation:bring 1s .55s ease-out}
-#ban .bh{position:absolute;left:50%;top:58%;font-size:26vmin;line-height:1;margin:-13vmin 0 0 -13vmin;transform-origin:70% 90%;animation:bhammer .6s ease-in forwards,bgo .4s 3.9s forwards}
-#ban .bt{position:absolute;left:0;width:100%;top:12%;text-align:center;opacity:0;animation:bin .5s .75s forwards}
-#ban .bt b{display:block;font-size:15vmin;font-weight:800;letter-spacing:.6vmin;color:#fff;text-shadow:.8vmin 0 #e23a4a,-.8vmin 0 #00e5ff;animation:bglitch .5s 1.2s infinite steps(2)}
-#ban .bt i{display:block;font-style:normal;font-size:4vmin;margin-top:1.5vmin;color:#efe9da;padding:0 4vmin}
-#ban span{position:absolute;width:2.2vmin;height:2.2vmin;background:#e23a4a;opacity:0;animation:bshard 1.4s forwards}
-@keyframes bshard{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--r))}}
-@keyframes bshake{0%,100%{transform:translate(0,0)}15%{transform:translate(-2vmin,1.2vmin)}30%{transform:translate(1.8vmin,-1.5vmin)}45%{transform:translate(-1.2vmin,-1vmin)}60%{transform:translate(1vmin,1.4vmin)}80%{transform:translate(-.6vmin,.4vmin)}}
-@keyframes bflash{0%{opacity:.85}100%{opacity:0}}
-@keyframes bring{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(14)}}
-@keyframes bhammer{0%{transform:translateY(-110vh) rotate(-60deg)}85%{transform:translateY(0) rotate(10deg)}100%{transform:translateY(0) rotate(0) scale(1.2)}}
-@keyframes bgo{to{opacity:0}}
-@keyframes bin{0%{opacity:0;transform:scale(2.2)}100%{opacity:1;transform:scale(1)}}
-@keyframes bglitch{0%{text-shadow:.8vmin 0 #e23a4a,-.8vmin 0 #00e5ff;transform:translateX(0)}50%{text-shadow:-1.2vmin .3vmin #e23a4a,1.2vmin -.3vmin #00e5ff;transform:translateX(.6vmin)}}
-@keyframes bfade{to{opacity:0}}
+#ban{display:none;position:fixed;inset:0;width:100%;height:100%;z-index:150;overflow:hidden;pointer-events:auto}#ban.on{display:block}
+#ban .bx{position:absolute;inset:0;width:100%;height:100%;background:linear-gradient(145deg,rgba(35,8,17,.97),rgba(7,8,17,.98));animation:banBackdrop 4.2s ease forwards}
+#ban .br{position:absolute;left:50%;top:56%;width:13vmin;height:13vmin;margin:-6.5vmin 0 0 -6.5vmin;border: .65vmin solid rgba(255,255,255,.82);border-radius:50%;opacity:0;box-shadow:0 0 0 1.2vmin rgba(226,58,74,.12);animation:banRing .9s .12s ease-out forwards}
+#ban .bh{position:absolute;left:50%;top:56%;font-size:19vmin;line-height:1;margin:-10vmin 0 0 -10vmin;opacity:0;filter:drop-shadow(0 1.2vmin 2vmin rgba(0,0,0,.4));animation:banLock .65s .12s cubic-bezier(.2,.8,.2,1) forwards}
+#ban .bt{position:absolute;left:0;width:100%;top:13%;padding:0 5vw;box-sizing:border-box;text-align:center;opacity:0;animation:banText .45s .35s ease-out forwards}
+#ban .bt b{display:block;font-size:12vmin;font-weight:800;letter-spacing:.35vmin;color:#fff;text-shadow:0 .35vmin 1.2vmin rgba(0,0,0,.45)}
+#ban .bt i{display:block;font-style:normal;font-size:3.4vmin;line-height:1.35;margin-top:1.8vmin;color:#efe9f0;padding:0 4vmin}
+#ban span{position:absolute;width:1.1vmin;height:1.1vmin;border-radius:50%;background:#e95a70;opacity:0;animation:banParticle 1s .18s ease-out forwards}
+@keyframes banBackdrop{0%{opacity:0}12%{opacity:1}86%{opacity:1}100%{opacity:0}}
+@keyframes banRing{0%{opacity:.85;transform:scale(.45)}100%{opacity:0;transform:scale(5.5)}}
+@keyframes banLock{0%{opacity:0;transform:translateY(3vh) scale(.72)}70%{opacity:1;transform:translateY(-.5vh) scale(1.08)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes banText{from{opacity:0;transform:translateY(2vh)}to{opacity:1;transform:translateY(0)}}
+@keyframes banParticle{0%{opacity:.85;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.2)}}
+/* Keep this short, lightweight overlay animated even when TV performance mode disables other effects. */
+body.perf #ban .bx{animation:banBackdrop 4.2s ease forwards!important}
+body.perf #ban .br{animation:banRing .9s .12s ease-out forwards!important}
+body.perf #ban .bh{animation:banLock .65s .12s cubic-bezier(.2,.8,.2,1) forwards!important}
+body.perf #ban .bt{animation:banText .45s .35s ease-out forwards!important}
+body.perf #ban span{animation:banParticle 1s .18s ease-out forwards!important}
 .phone.land #boot img{width:64px;height:64px;margin:-32px 0 0 -32px;top:40%}.phone.land #boot b{font-size:15px;top:calc(40% + 46px)}.phone.land #boot i{font-size:15px;bottom:5%}
 #cmdl{display:none;position:absolute;left:30px;bottom:150px;z-index:8;flex-wrap:wrap;max-width:75%;padding:10px 10px 2px;border-radius:18px}#cmdl .btn{margin:0 8px 8px 0}#player.mini #cmdl{display:none!important}
 .tablet #bar .btn{font-size:20px}.tablet .card{width:calc(33.33% - 12px)}.tablet .card.hero{width:calc(66.66% - 12px)}.tablet .card.cat{width:calc(20% - 12px)}.tablet .card.set{width:calc(50% - 12px)}
@@ -555,8 +556,8 @@ function banEnd(){clearTimeout(banT);var el=$("#ban");el.className="";el.innerHT
 function banFx(ch,secs){var k=String(ch).toLowerCase(),now=Date.now(),nm=cur&&cur.login&&cur.login.toLowerCase()==k?cur.name:ch;
  if(banAt[k]&&now-banAt[k]<60000)return toast(secs?"Timeout aktiv":"Du bist hier gebannt");banAt[k]=now;
  var el=$("#ban"),T=secs?"TIMEOUT":"GEBANNT",sub2=secs?"Du bist bei "+esc(nm)+" für "+(secs>=60?Math.round(secs/60)+" Min":secs+" s")+" stumm gestellt":"Du wurdest bei "+esc(nm)+" gebannt";
- el.innerHTML='<div class="bx"><div class="bf"></div><div class="br"></div><div class="bh">🔨</div><div class="bt"><b>'+T+'</b><i>'+sub2+'</i></div></div>';
- var bx=el.firstChild;for(var i=0;i<22;i++){var sp=document.createElement("span"),a=Math.random()*6.283,d=25+Math.random()*45;sp.style.cssText="--dx:"+(Math.cos(a)*d).toFixed(1)+"vmin;--dy:"+(Math.sin(a)*d).toFixed(1)+"vmin;--r:"+Math.floor(Math.random()*720-360)+"deg;left:50%;top:58%;animation-delay:"+(.55+Math.random()*.1).toFixed(2)+"s";bx.appendChild(sp)}
+ el.innerHTML='<div class="bx"><div class="br"></div><div class="bh">🔒</div><div class="bt"><b>'+T+'</b><i>'+sub2+'</i></div></div>';
+ var bx=el.firstChild;for(var i=0;i<8;i++){var sp=document.createElement("span"),a=Math.random()*6.283,d=18+Math.random()*28;sp.style.cssText="--dx:"+(Math.cos(a)*d).toFixed(1)+"vmin;--dy:"+(Math.sin(a)*d).toFixed(1)+"vmin;--r:"+Math.floor(Math.random()*720-360)+"deg;left:50%;top:58%;animation-delay:"+(.55+Math.random()*.1).toFixed(2)+"s";bx.appendChild(sp)}
  el.className="on";el.onclick=banEnd;clearTimeout(banT);banT=setTimeout(banEnd,4800);
  setTimeout(function(){try{var A=window.AudioContext||window.webkitAudioContext,x=new A(),o=x.createOscillator(),g=x.createGain();o.type="sine";o.frequency.setValueAtTime(110,x.currentTime);o.frequency.exponentialRampToValueAtTime(35,x.currentTime+.5);g.gain.setValueAtTime(.7,x.currentTime);g.gain.exponentialRampToValueAtTime(.001,x.currentTime+.6);o.connect(g);g.connect(x.destination);o.start();o.stop(x.currentTime+.65)}catch(e){}},550)}
 function favPoll(){if(!favs.length)return;gql("{users(logins:"+JSON.stringify(favs)+"){login displayName stream{id}}}").then(function(r){((r.data&&r.data.users)||[]).forEach(function(u){if(!u)return;var l=!!u.stream;if(favInit&&l&&!favLive[u.login]&&$("#player").style.display!="block")toast("🔴 "+u.displayName+" ist live!");favLive[u.login]=l});favInit=true}).catch(function(){})}
@@ -572,7 +573,7 @@ function pill(){var ch=$("#ch"),up=ch.scrollHeight-ch.scrollTop-ch.clientHeight>
 function chScroll(d){var ch=$("#ch");ch.scrollTop+=d*Math.round(ch.clientHeight*.6);pill()}
 function chDown(){var ch=$("#ch");ch.scrollTop=ch.scrollHeight;pill()}
 var mini=false,rt=0,retryFn=null;
-var APPV="2.19.0",perfOn=false,PQ=[],PT=0;
+var APPV="2.19.1",perfOn=false,PQ=[],PT=0;
 function sx(t){var sm={"/shrug":"¯\\_(ツ)_/¯","/tableflip":"(╯°□°)╯︵ ┻━┻","/unflip":"┬─┬ ノ( ゜-゜ノ)","/lenny":"( ͡° ͜ʖ ͡°)"},w=t.split(/\s+/)[0].toLowerCase();if(sm[w])return (t.substring(w.length).replace(/^\s+/,"")+" "+sm[w]).replace(/^\s+/,"");if(w=="/roll"){var n=Math.max(2,Math.min(1000,+t.split(/\s+/)[1]||100));return "🎲 "+(me?me.login:"")+" würfelt "+(1+Math.floor(Math.random()*n))+" (1-"+n+")"}return t}
 function perfCalc(){return set.pf==1||(!set.pf&&((navigator.deviceMemory&&navigator.deviceMemory<=3)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=4)))}
 function pushMsg(d){PQ.push(d);if(!PT)PT=setTimeout(flushMsg,perfOn?250:100)}

@@ -1,6 +1,6 @@
 # NicominecithTV
 
-A lean, standalone Twitch client web app (HTML/CSS/JS), optimized for the TV and mobile devices. Developed by Nicominecith and shipped as:
+A standalone Twitch client for LG webOS TVs and Android devices, designed for comfortable use with a TV remote as well as touch controls. Developed by Nicominecith and shipped as:
 
 - **LG webOS** app (`.ipk`) for LG smart TVs
 - **Android / Android TV** app (WebView shell, `.apk`)

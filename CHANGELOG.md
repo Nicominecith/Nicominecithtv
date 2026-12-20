@@ -1,3 +1,8 @@
+## 2.19.1
+- Reworked the ban/timeout overlay into a smoother, lightweight lock animation for TV screens.
+- Kept the ban overlay animated in performance mode without re-enabling other expensive effects.
+- Added an explicit launcher visibility setting and a clearer Homebrew Channel app description.
+
 # Changelog
 
 ## 2.19.0 (release v1.8.0)

@@ -61,7 +61,7 @@ def write_repo(ver, blob):
     """Write repo/nicotv.repo.json in Homebrew Channel format (version, size and SHA-256 of the freshly built IPK)."""
     ai = json.load(open(os.path.join(ROOT, "webos", "appinfo.json")))
     man = {"id": ai["id"], "version": ver, "type": "web", "title": ai["title"],
-           "appDescription": "Lean Twitch client for the TV (chat, 7TV/BetterTTV emotes, mod tools)",
+           "appDescription": "Twitch auf deinem LG webOS-Fernseher: Live-Streams ansehen, im Chat schreiben, 7TV- und BetterTTV-Emotes nutzen, Lieblingskanäle verfolgen und Live-Benachrichtigungen erhalten. Mit praktischen Moderationsfunktionen.",
            "iconUri": RAW + "/webos/largeIcon.png", "sourceUrl": "https://github.com/" + GH,
            "rootRequired": False, "ipkUrl": "https://github.com/%s/releases/latest/download/%s" % (GH, IPK_ASSET),
            "ipkSize": len(blob), "ipkHash": {"sha256": hashlib.sha256(blob).hexdigest()}}
