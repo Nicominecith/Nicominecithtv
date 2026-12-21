@@ -1,3 +1,10 @@
+## 2.23.1
+- Privacy policy page
+
+## 2.23.0
+- Fix: YouTube switch did nothing on webOS 5.x
+- Twitch/YouTube toggle, live alerts, categories, keyboard only after OK
+
 ## 2.22.0
 - YouTube mode: top bar switch, device code sign-in, live lists, search, player, live chat, subscribe, favorites
 
