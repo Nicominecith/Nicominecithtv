@@ -35,10 +35,10 @@ def tar_gz(entries):
     return bio.getvalue()
 
 def build_ipk():
-    w = os.path.join(ROOT, "webos"); app = "./usr/palm/applications/com.nico.nicotv"
+    w = os.path.join(ROOT, "webos"); app = "usr/palm/applications/com.nico.nicotv"
     files = [f for f in sorted(os.listdir(w)) if f not in ("control", "packageinfo.json")]
     ent = []
-    for d in ("./usr", "./usr/palm", "./usr/palm/applications", app, "./usr/palm/packages", "./usr/palm/packages/com.nico.nicotv"):
+    for d in ("usr", "usr/palm", "usr/palm/applications", app, "usr/palm/packages", "usr/palm/packages/com.nico.nicotv"):
         ent.append((d, None))
     bio = io.BytesIO()
     with tarfile.open(fileobj=bio, mode="w:gz", format=tarfile.GNU_FORMAT) as t:
@@ -46,9 +46,9 @@ def build_ipk():
             ti = tarfile.TarInfo(d); ti.type = tarfile.DIRTYPE; ti.mode = 0o755; t.addfile(ti)
         for f in files:
             p = os.path.join(w, f); ti = t.gettarinfo(p, app + "/" + f); ti.uid = ti.gid = 0; ti.uname = ti.gname = "root"; t.addfile(ti, open(p, "rb"))
-        p = os.path.join(w, "packageinfo.json"); ti = t.gettarinfo(p, "./usr/palm/packages/com.nico.nicotv/packageinfo.json"); ti.uid = ti.gid = 0; ti.uname = ti.gname = "root"; t.addfile(ti, open(p, "rb"))
+        p = os.path.join(w, "packageinfo.json"); ti = t.gettarinfo(p, "usr/palm/packages/com.nico.nicotv/packageinfo.json"); ti.uid = ti.gid = 0; ti.uname = ti.gname = "root"; t.addfile(ti, open(p, "rb"))
     data = bio.getvalue()
-    ctrl = tar_gz([("./control", os.path.join(w, "control"))])
+    ctrl = tar_gz([("control", os.path.join(w, "control"))])
     ver = [l.split(":")[1].strip() for l in open(os.path.join(w, "control")) if l.startswith("Version:")][0]
     os.makedirs(DIST, exist_ok=True)
     out = os.path.join(DIST, IPK_ASSET)
