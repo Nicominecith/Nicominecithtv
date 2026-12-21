@@ -1,3 +1,10 @@
+## 2.21.0
+- AFK screen follows the app language, new animation
+- All emojis rendered as SVG
+- Full account name in the header
+- Movable stream bar that no longer covers chat
+- In-app update via Homebrew Channel service, chat opacity, stream clock
+
 # Changelog
 
 ## 2.20.0 (release v1.9.0)
