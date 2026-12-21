@@ -60,25 +60,19 @@ def build_ipk():
 def write_repo(ver, blob):
     """Write repo/nicotv.repo.json in Homebrew Channel format (version, size and SHA-256 of the freshly built IPK)."""
     ai = json.load(open(os.path.join(ROOT, "webos", "appinfo.json")))
+    short = "Lean Twitch client: chat, emotes, live alerts"
     man = {"id": ai["id"], "version": ver, "type": "web", "title": ai["title"],
-           "appDescription": "Twitch auf deinem LG webOS-Fernseher: Live-Streams ansehen, im Chat schreiben, 7TV- und BetterTTV-Emotes nutzen, Lieblingskanäle verfolgen und Live-Benachrichtigungen erhalten. Mit praktischen Moderationsfunktionen.",
-           "iconUri": RAW + "/webos/largeIcon.png", "sourceUrl": "https://github.com/" + GH,
+           "appDescription": short, "iconUri": RAW + "/webos/largeIcon.png", "sourceUrl": "https://github.com/" + GH,
            "rootRequired": False, "ipkUrl": "https://github.com/%s/releases/latest/download/%s" % (GH, IPK_ASSET),
            "ipkSize": len(blob), "ipkHash": {"sha256": hashlib.sha256(blob).hexdigest()}}
-    repo = {"paging": {"page": 1, "count": 1, "maxPage": 1, "itemsTotal": 1},
-            "packages": [{"id": ai["id"], "title": ai["title"], "iconUri": man["iconUri"], "manifest": man}]}
+    pkg = {"id": ai["id"], "title": ai["title"], "shortDescription": short, "iconUri": man["iconUri"],
+           "fullDescriptionUrl": RAW + "/repo/description.html",
+           "manifestUrl": RAW + "/repo/com.nico.nicotv.manifest.json", "manifest": man}
+    repo = {"paging": {"page": 1, "count": 1, "maxPage": 1, "itemsTotal": 1}, "packages": [pkg]}
     os.makedirs(os.path.join(ROOT, "repo"), exist_ok=True)
     json.dump(repo, open(os.path.join(ROOT, "repo", "nicotv.repo.json"), "w"), indent=2)
     json.dump(man, open(os.path.join(ROOT, "repo", "com.nico.nicotv.manifest.json"), "w"), indent=2)
-    print("wrote repo/nicotv.repo.json (Version %s)" % ver)
-
-def wrap(line):
-    b = line.encode(); o = []; first = True
-    while len(b) > (72 if first else 71):
-        n = 72 if first else 71
-        o.append(b[:n] if first else b" " + b[:n]); b = b[n:]; first = False
-    o.append(b if first else b" " + b)
-    return b"\r\n".join(o) + b"\r\n"
+    print("wrote repo/nicotv.repo.json (version %s)" % ver)
 
 def build_apk(base):
     zin = zipfile.ZipFile(base); www = os.path.join(ROOT, "android", "www"); files = []

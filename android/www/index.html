@@ -96,6 +96,15 @@ input.btn{font-family:inherit}input.btn::placeholder{color:rgba(239,233,218,.55)
 .phone #db .btn{font-size:16px;padding:9px 16px;margin:5px 4px}.phone #dt small{font-size:14px}
 #fbox{max-height:46vh;overflow-y:auto;text-align:left;padding:2px 2px 0}#fbox h4{margin:12px 6px 8px;font-size:.78em;letter-spacing:1px;text-transform:uppercase;opacity:.65;font-weight:700}#fbox h4:first-child{margin-top:2px}#fbox .btn{margin:0 8px 8px 0;padding:9px 18px;font-size:18px}#fbox input{display:block;width:96%;margin:0 0 10px;text-align:left;font-family:inherit}.phone #fbox{max-height:50vh}.phone #fbox .btn{font-size:14px;padding:7px 13px;margin:0 6px 6px 0}.phone #fbox input{width:100%;box-sizing:border-box}
 .phone #toast{padding:16px 24px;font-size:18px}
+html:not(.phone) #bar h1{flex:1 1 0;min-width:120px;overflow:hidden;text-overflow:ellipsis}
+html:not(.phone) #bar .btn{flex:none;padding:13px 20px;margin-left:8px}
+html:not(.phone) #bar #search{flex:0 1 240px;min-width:130px;width:auto}
+html:not(.phone) #bar #lgn{max-width:250px;overflow:hidden;text-overflow:ellipsis}
+#bar .ic{padding:10px 15px;line-height:0}#bar .ic svg{width:32px;height:32px;fill:currentColor;display:block}
+#bar .ic.upd{position:relative}#bar .ic.upd::after{content:"";position:absolute;top:5px;right:7px;width:14px;height:14px;border-radius:50%;background:#e23a4a;box-shadow:0 0 0 3px #1a0f17}
+html,body{overflow-x:hidden}
+#cmdl em{font-style:normal;opacity:.6}
+
 #lvn{display:none;position:fixed;top:44px;right:56px;width:660px;max-width:calc(100% - 40px);z-index:190;pointer-events:none}
 #lvn .lv{display:flex;align-items:center;padding:20px 28px 20px 20px;border-radius:16px;background:rgba(34,34,38,.97);box-shadow:0 14px 44px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.09);opacity:0;-webkit-transform:translateY(-30px);transform:translateY(-30px);transition:opacity .4s ease,-webkit-transform .4s ease,transform .4s ease}
 #lvn .lv.in{opacity:1;-webkit-transform:none;transform:none}
@@ -127,25 +136,24 @@ input.btn{font-family:inherit}input.btn::placeholder{color:rgba(239,233,218,.55)
 #player.mini #mcl{display:block}.phone #player.mini{width:300px;height:170px}
 #cdn{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);display:none;z-index:4;padding:12px 28px;font-size:22px;background:rgba(179,32,47,.95);cursor:pointer}
 .m.ev{background:rgba(145,70,255,.28);border-left:4px solid #e23a4a;border-radius:10px}.m.me{background:rgba(226,58,74,.32)}
-#ban{display:none;position:fixed;inset:0;width:100%;height:100%;z-index:150;overflow:hidden;pointer-events:auto}#ban.on{display:block}
-#ban .bx{position:absolute;inset:0;width:100%;height:100%;background:linear-gradient(145deg,rgba(35,8,17,.97),rgba(7,8,17,.98));animation:banBackdrop 4.2s ease forwards}
-#ban .br{position:absolute;left:50%;top:56%;width:13vmin;height:13vmin;margin:-6.5vmin 0 0 -6.5vmin;border: .65vmin solid rgba(255,255,255,.82);border-radius:50%;opacity:0;box-shadow:0 0 0 1.2vmin rgba(226,58,74,.12);animation:banRing .9s .12s ease-out forwards}
-#ban .bh{position:absolute;left:50%;top:56%;font-size:19vmin;line-height:1;margin:-10vmin 0 0 -10vmin;opacity:0;filter:drop-shadow(0 1.2vmin 2vmin rgba(0,0,0,.4));animation:banLock .65s .12s cubic-bezier(.2,.8,.2,1) forwards}
-#ban .bt{position:absolute;left:0;width:100%;top:13%;padding:0 5vw;box-sizing:border-box;text-align:center;opacity:0;animation:banText .45s .35s ease-out forwards}
-#ban .bt b{display:block;font-size:12vmin;font-weight:800;letter-spacing:.35vmin;color:#fff;text-shadow:0 .35vmin 1.2vmin rgba(0,0,0,.45)}
-#ban .bt i{display:block;font-style:normal;font-size:3.4vmin;line-height:1.35;margin-top:1.8vmin;color:#efe9f0;padding:0 4vmin}
-#ban span{position:absolute;width:1.1vmin;height:1.1vmin;border-radius:50%;background:#e95a70;opacity:0;animation:banParticle 1s .18s ease-out forwards}
-@keyframes banBackdrop{0%{opacity:0}12%{opacity:1}86%{opacity:1}100%{opacity:0}}
-@keyframes banRing{0%{opacity:.85;transform:scale(.45)}100%{opacity:0;transform:scale(5.5)}}
-@keyframes banLock{0%{opacity:0;transform:translateY(3vh) scale(.72)}70%{opacity:1;transform:translateY(-.5vh) scale(1.08)}100%{opacity:1;transform:translateY(0) scale(1)}}
-@keyframes banText{from{opacity:0;transform:translateY(2vh)}to{opacity:1;transform:translateY(0)}}
-@keyframes banParticle{0%{opacity:.85;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.2)}}
-/* Keep this short, lightweight overlay animated even when TV performance mode disables other effects. */
-body.perf #ban .bx{animation:banBackdrop 4.2s ease forwards!important}
-body.perf #ban .br{animation:banRing .9s .12s ease-out forwards!important}
-body.perf #ban .bh{animation:banLock .65s .12s cubic-bezier(.2,.8,.2,1) forwards!important}
-body.perf #ban .bt{animation:banText .45s .35s ease-out forwards!important}
-body.perf #ban span{animation:banParticle 1s .18s ease-out forwards!important}
+#ban{display:none;position:fixed;left:0;top:0;width:100%;height:100%;z-index:150;overflow:hidden}#ban.on{display:block}
+#ban .bx{position:absolute;left:0;top:0;width:100%;height:100%;background:radial-gradient(circle at 50% 58%,rgba(120,0,15,.93),rgba(8,0,3,.97) 70%);animation:bshake .5s .55s,bfade .5s 4.3s forwards}
+#ban .bf{position:absolute;left:0;top:0;width:100%;height:100%;background:#fff;opacity:0;animation:bflash .5s .55s}
+#ban .br{position:absolute;left:50%;top:58%;width:10vmin;height:10vmin;margin:-5vmin 0 0 -5vmin;border:1.2vmin solid #e23a4a;border-radius:50%;opacity:0;animation:bring 1s .55s ease-out}
+#ban .bh{position:absolute;left:50%;top:58%;font-size:26vmin;line-height:1;margin:-13vmin 0 0 -13vmin;transform-origin:70% 90%;animation:bhammer .6s ease-in forwards,bgo .4s 3.9s forwards}
+#ban .bt{position:absolute;left:0;width:100%;top:12%;text-align:center;opacity:0;animation:bin .5s .75s forwards}
+#ban .bt b{display:block;font-size:15vmin;font-weight:800;letter-spacing:.6vmin;color:#fff;text-shadow:.8vmin 0 #e23a4a,-.8vmin 0 #00e5ff;animation:bglitch .5s 1.2s infinite steps(2)}
+#ban .bt i{display:block;font-style:normal;font-size:4vmin;margin-top:1.5vmin;color:#efe9da;padding:0 4vmin}
+#ban span{position:absolute;width:2.2vmin;height:2.2vmin;background:#e23a4a;opacity:0;animation:bshard 1.4s forwards}
+@keyframes bshard{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--r))}}
+@keyframes bshake{0%,100%{transform:translate(0,0)}15%{transform:translate(-2vmin,1.2vmin)}30%{transform:translate(1.8vmin,-1.5vmin)}45%{transform:translate(-1.2vmin,-1vmin)}60%{transform:translate(1vmin,1.4vmin)}80%{transform:translate(-.6vmin,.4vmin)}}
+@keyframes bflash{0%{opacity:.85}100%{opacity:0}}
+@keyframes bring{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(14)}}
+@keyframes bhammer{0%{transform:translateY(-110vh) rotate(-60deg)}85%{transform:translateY(0) rotate(10deg)}100%{transform:translateY(0) rotate(0) scale(1.2)}}
+@keyframes bgo{to{opacity:0}}
+@keyframes bin{0%{opacity:0;transform:scale(2.2)}100%{opacity:1;transform:scale(1)}}
+@keyframes bglitch{0%{text-shadow:.8vmin 0 #e23a4a,-.8vmin 0 #00e5ff;transform:translateX(0)}50%{text-shadow:-1.2vmin .3vmin #e23a4a,1.2vmin -.3vmin #00e5ff;transform:translateX(.6vmin)}}
+@keyframes bfade{to{opacity:0}}
 .phone.land #boot img{width:64px;height:64px;margin:-32px 0 0 -32px;top:40%}.phone.land #boot b{font-size:15px;top:calc(40% + 46px)}.phone.land #boot i{font-size:15px;bottom:5%}
 #cmdl{display:none;position:absolute;left:30px;bottom:150px;z-index:8;flex-wrap:wrap;max-width:75%;padding:10px 10px 2px;border-radius:18px}#cmdl .btn{margin:0 8px 8px 0}#player.mini #cmdl{display:none!important}
 .tablet #bar .btn{font-size:20px}.tablet .card{width:calc(33.33% - 12px)}.tablet .card.hero{width:calc(66.66% - 12px)}.tablet .card.cat{width:calc(20% - 12px)}.tablet .card.set{width:calc(50% - 12px)}
@@ -180,12 +188,12 @@ body.perf *{-webkit-backdrop-filter:none!important;backdrop-filter:none!importan
 </style></head><body>
 <div id="bg"></div>
 <div id="bar" class="glass"><img src="logo.png"><h1>NICOMINECITH TV<small id="sub">Live gerade</small></h1>
-<div class="btn f on" tabindex="0" data-tab="live">Live</div><div class="btn f" tabindex="0" data-tab="cat">Kategorien</div><div class="btn f" tabindex="0" data-tab="fav">★ Favoriten</div><div class="btn f" tabindex="0" data-tab="follow">Folge ich</div><div class="btn f" tabindex="0" data-tab="hist">Zuletzt</div>
-<input id="search" class="btn f" placeholder="Kanäle & Kategorien suchen…" autocomplete="off"><div class="btn f" tabindex="0" id="mxb" style="display:none">▶ Stream</div><div class="btn f" tabindex="0" id="lgn">🔑 Anmelden</div><div class="btn f" tabindex="0" data-tab="set" title="Einstellungen">⚙</div></div>
+<div class="btn f on" tabindex="0" data-tab="live">Live</div><div class="btn f" tabindex="0" data-tab="cat">Kategorien</div><div class="btn f" tabindex="0" data-tab="fav">Favoriten</div><div class="btn f" tabindex="0" data-tab="follow">Folge ich</div><div class="btn f" tabindex="0" data-tab="hist">Zuletzt</div>
+<input id="search" class="btn f" placeholder="Kanäle & Kategorien suchen…" autocomplete="off"><div class="btn f" tabindex="0" id="mxb" style="display:none">Stream</div><div class="btn f" tabindex="0" id="lgn">Anmelden</div><div class="btn f ic" tabindex="0" data-tab="set" id="setb" title="Einstellungen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg></div></div>
 <div id="main"><div id="grid"></div></div>
 <div id="player"><video id="v" autoplay></video><div id="mcl">✕</div><div id="pm"></div><div id="ch"></div><div id="cdn" class="glass">↓ Zum Live-Chat</div><div id="cmdl" class="glass"></div><div id="hud" class="glass"><div id="ht"></div><div id="hb"><div id="hf"></div></div></div>
 <div id="ov" class="glass"><div id="pt"><b id="pn"></b><span id="pi"></span></div>
-<div id="pb"><span class="btn f" tabindex="0" id="pfo">＋ Folgen</span><span class="btn f" tabindex="0" id="pf">☆ Favorit</span><span class="btn f" tabindex="0" id="pq">Qualität: Auto</span><span class="btn f" tabindex="0" id="pz">Timer: Aus</span><span class="btn f" tabindex="0" id="pch">Chat</span><span class="btn f" tabindex="0" id="pp">Chat: Rechts</span><span class="btn f" tabindex="0" id="rpb" style="display:none"></span><input id="mi" class="btn f" placeholder="Nachricht schreiben …" autocomplete="off"><span class="btn f" tabindex="0" id="pem" title="Emotes (E)">😀</span><span class="btn f" tabindex="0" id="psub">⭐ Sub</span><span class="btn f" tabindex="0" id="pmd" style="display:none">🛡 Mod</span><span class="btn f" tabindex="0" id="pv">Videos</span><span class="btn f vb" tabindex="0" id="ps">⏸ Pause</span><span class="btn f vb" tabindex="0" data-sk="-600">« 10 Min</span><span class="btn f vb" tabindex="0" data-sk="-60">‹ 1 Min</span><span class="btn f vb" tabindex="0" data-sk="60">1 Min ›</span><span class="btn f vb" tabindex="0" data-sk="600">10 Min »</span><span class="btn f" tabindex="0" id="pmn">⤵ Mini</span><span class="btn f" tabindex="0" id="pc">Schließen</span></div></div></div>
+<div id="pb"><span class="btn f" tabindex="0" id="pfo">＋ Folgen</span><span class="btn f" tabindex="0" id="pf">☆ Favorit</span><span class="btn f" tabindex="0" id="pq">Qualität: Auto</span><span class="btn f" tabindex="0" id="pz">Timer: Aus</span><span class="btn f" tabindex="0" id="pch">Chat</span><span class="btn f" tabindex="0" id="pp">Chat: Rechts</span><span class="btn f" tabindex="0" id="rpb" style="display:none"></span><input id="mi" class="btn f" placeholder="Nachricht schreiben …" autocomplete="off"><span class="btn f" tabindex="0" id="pem" title="Emotes (E)">😀</span><span class="btn f" tabindex="0" id="pcm">/ Befehle</span><span class="btn f" tabindex="0" id="psub">⭐ Sub</span><span class="btn f" tabindex="0" id="pmd" style="display:none">🛡 Mod</span><span class="btn f" tabindex="0" id="pv">Videos</span><span class="btn f vb" tabindex="0" id="ps">⏸ Pause</span><span class="btn f vb" tabindex="0" data-sk="-600">« 10 Min</span><span class="btn f vb" tabindex="0" data-sk="-60">‹ 1 Min</span><span class="btn f vb" tabindex="0" data-sk="60">1 Min ›</span><span class="btn f vb" tabindex="0" data-sk="600">10 Min »</span><span class="btn f" tabindex="0" id="pmn">⤵ Mini</span><span class="btn f" tabindex="0" id="pc">Schließen</span></div></div></div>
 <div id="dlg"><div id="dbox" class="glass"><div id="dt"></div><div id="db"></div></div></div>
 <div id="lvn"></div>
 <div id="toast" class="glass"></div>
@@ -316,7 +324,7 @@ function renderSearch(){var s=lastS;grid.innerHTML="";var cs=document.createElem
  [["all","Alle"],["ch","Kanäle ("+s.ch.length+")"],["ca","Kategorien ("+s.ca.length+")"]].forEach(function(x){var b=document.createElement("div");b.className="btn f"+(sf==x[0]?" on":"");b.tabIndex=0;b.setAttribute("data-sf",x[0]);b.textContent=x[1];cs.appendChild(b)});grid.appendChild(cs);
  var n=0;function sec(t,l){if(!l.length)return;var h=document.createElement("div");h.className="sec";h.textContent=t;grid.appendChild(h);l.forEach(function(it){card(it,1)});n+=l.length}
  if(sf!="ca")sec("Kanäle",s.ch);if(sf!="ch")sec("Kategorien",s.ca);
- if(!n){var m=document.createElement("div");m.id="msg";m.className="glass";m.innerHTML="Nichts gefunden."+(tok?"":"<br>Für die komplette Suche (Kanäle & Kategorien) melde dich unter ⚙ an.");grid.appendChild(m)}
+ if(!n){var m=document.createElement("div");m.id="msg";m.className="glass";m.innerHTML="Nichts gefunden."+(tok?"":"<br>Für die komplette Suche (Kanäle & Kategorien) melde dich in den Einstellungen an.");grid.appendChild(m)}
  var f=grid.querySelector(".card")||grid.querySelector(".f");if(f)f.focus()}
 function videos(login,name,type,after){sub="vid";$("#sub").textContent="Videos von "+name;
  if(!after){vs={login:login,name:name,type:type||"",items:[],next:null};msg("Lade Videos …")}
@@ -351,7 +359,7 @@ function streamList(g,fi){SV.g=g;SV.tag="";SV.items=[];SV.more=0;SV.cur="";SV.nx
  go(0)}
 function moreStreams(){if(!SV.nx||!SV.cur)return;toast("Lade mehr …");var n=grid.querySelectorAll(".card").length-1;
  SV.nx(SV.cur).then(function(o){SV.items=SV.items.concat(o.l);SV.sort();SV.cur=o.c;SV.more=o.m&&!!o.c;renderStreams(-1,n)}).catch(function(){toast("Mehr konnte nicht geladen werden")})}
-function updLg(){var e=$("#lgn");if(!e)return;e.textContent="";if(!tok){e.textContent="🔑 Anmelden";return}var pc=(LS.getItem("nct_pic")||"").split("|"),p=(me&&me.pic)||(pc[0]&&pc[0]==uid?pc.slice(1).join("|"):"");if(p){var im=document.createElement("img");im.className="av";im.onerror=function(){if(this.parentNode)this.parentNode.removeChild(this)};im.src=p;e.appendChild(im)}e.appendChild(document.createTextNode(me?me.login:"Konto"))}
+function updLg(){var e=$("#lgn");if(!e)return;e.textContent="";if(!tok){e.textContent="Anmelden";return}var pc=(LS.getItem("nct_pic")||"").split("|"),p=(me&&me.pic)||(pc[0]&&pc[0]==uid?pc.slice(1).join("|"):"");if(p){var im=document.createElement("img");im.className="av";im.onerror=function(){if(this.parentNode)this.parentNode.removeChild(this)};im.src=p;e.appendChild(im)}e.appendChild(document.createTextNode(me?me.login:"Konto"))}
 function sortDlg(){var IC=["⬇","⬆","🕒","✨"];dlg("Sortieren nach",SORTS.map(function(s,i){return [IC[i]+"  "+s[1]+(set.so==i?"  ✓":""),function(){set.so=i;saveSet();closeDlg();streamList(SV.g,0)}]}).concat([["#  Filter",function(){closeDlg();filterDlg()}],["Abbrechen",closeDlg]]))}
 function filterDlg(){var cnt={},pl=set.lang,lb=[],tb=[];
  SV.items.forEach(function(x){x.t.forEach(function(n){cnt[n]=(cnt[n]||0)+1})});
@@ -440,7 +448,7 @@ function connectWriter(c){closeW();isMod=false;$("#pmd").style.display="none";if
   w.onopen=function(){w.send("CAP REQ :twitch.tv/tags twitch.tv/commands");w.send("PASS oauth:"+tok);w.send("NICK "+me.login);w.send("JOIN #"+c.toLowerCase())};
   w.onmessage=function(e){e.data.split("\r\n").forEach(function(l){if(!l)return;if(l.indexOf("PING")==0){w.send("PONG :tmi.twitch.tv");return}var o=parse(l);
    if(o.c=="USERSTATE")setMod(o.t);else if(o.c=="ROOMSTATE"&&o.t["room-id"])room=o.t["room-id"];
-   else if(o.c=="NOTICE"){var mid=o.t["msg-id"];if(mid=="msg_banned")banFx(c,0);else if(mid=="msg_timedout")banFx(c,parseInt((o.x.match(/\d+/)||[0])[0],10)||1);else toast(/authentication failed|Login unsuccessful/i.test(o.x)?"Chat-Login fehlgeschlagen – unter ⚙ neu anmelden":o.x)}else if(o.c=="CLEARCHAT"&&me&&o.t["target-user-id"]==me.uid)banFx(c,o.t["ban-duration"]?+o.t["ban-duration"]:0)})}})}
+   else if(o.c=="NOTICE"){var mid=o.t["msg-id"];if(mid=="msg_banned")banFx(c,0);else if(mid=="msg_timedout")banFx(c,parseInt((o.x.match(/\d+/)||[0])[0],10)||1);else toast(/authentication failed|Login unsuccessful/i.test(o.x)?"Chat-Login fehlgeschlagen – in den Einstellungen neu anmelden":o.x)}else if(o.c=="CLEARCHAT"&&me&&o.t["target-user-id"]==me.uid)banFx(c,o.t["ban-duration"]?+o.t["ban-duration"]:0)})}})}
 function chanInit(login){room="";C={s:{},b:{}};loadG();connectWriter(login);
  gql('{user(login:"'+login+'"){id}}').then(function(r){if(cur&&cur.login==login){room=r.data.user.id;loadC(room);chkFollow()}}).catch(function(){})}
 function send(a){$("#cmdl").style.display="none";var t=a.value.replace(/^\s+|\s+$/g,"");if(!t)return;if(!tok||(me&&!can("chat:edit")))return startLogin();
@@ -463,7 +471,7 @@ function followAct(){if(!tok)return startLogin();if(!room)return toast("Kanal wi
  q=want?'mutation{followUser(input:{targetID:"'+ch+'",disableNotifications:false}){follow{user{id}} error{code}}}':'mutation{unfollowUser(input:{targetID:"'+ch+'"}){follow{user{id}}}}';
  toast(want?"Folge …":"Entfolge …");
  fetch("https://gql.twitch.tv/gql",{method:"POST",headers:{"Client-Id":CID,Authorization:"OAuth "+tok,"Content-Type":"application/json"},body:JSON.stringify({query:q})}).then(function(r){return r.json()}).catch(function(){return null})
- .then(function(){return new Promise(function(res){setTimeout(res,900)})}).then(chkFollow).then(function(f){if(f===null)return toast("Status konnte nicht geprüft werden – ggf. unter ⚙ neu anmelden");
+ .then(function(){return new Promise(function(res){setTimeout(res,900)})}).then(chkFollow).then(function(f){if(f===null)return toast("Status konnte nicht geprüft werden – ggf. in den Einstellungen neu anmelden");
   if(f===want)toast(want?"Du folgst jetzt "+nm+" ✓":"Du folgst "+nm+" nicht mehr");else folFail()})}
 /* Moderation */
 var BU="moderator:manage:banned_users",CM="moderator:manage:chat_messages",CS="moderator:manage:chat_settings",AN="moderator:manage:announcements",BP="moderation/bans?broadcaster_id={B}&moderator_id={M}";
@@ -471,7 +479,7 @@ function enterSel(){var l=$("#ch").querySelectorAll(".m");if(!l.length)return to
  if(!chatOn){chatOn=true;$("#ch").style.display="";layout()}selMode=true;hideOv();$("#ch").className="sel";var m=l[l.length-1];m.focus();m.scrollIntoView(false);toast("Mod-Modus: ▲▼ Nachricht wählen · OK = Aktionen · Zurück = beenden")}
 function exitSel(){selMode=false;$("#ch").className="";var a=document.activeElement;if(a&&a.blur)a.blur();buf.forEach(pushMsg);buf=[];showOv(5000)}
 function selMove(d){var l=[].slice.call($("#ch").querySelectorAll(".m")),i=l.indexOf(document.activeElement);if(i<0)i=l.length;i+=d;if(i<0)i=0;if(i>=l.length)i=l.length-1;l[i].focus();l[i].scrollIntoView(d<0)}
-function mreq(B,path,o,ok,need){if(!me||!can(need)){toast("Mod-Rechte fehlen – unter ⚙ Konto neu anmelden");return Promise.resolve(null)}
+function mreq(B,path,o,ok,need){if(!me||!can(need)){toast("Mod-Rechte fehlen – in den Einstellungen unter Konto neu anmelden");return Promise.resolve(null)}
  return api(path.replace("{B}",B||room).replace("{M}",me.uid),o).then(function(j){toast(j._s>=200&&j._s<300?ok:(j.message||"Fehler "+j._s));return j},function(){toast("Aktion fehlgeschlagen")})}
 function tmo(B,id,n,s,lab){return mreq(B,BP,{method:"POST",json:{data:{user_id:id,duration:s,reason:"Timeout (NicoTV)"}}},n+": Timeout "+lab+" ✓",BU)}
 function ban(B,id,n,why){return mreq(B,BP,{method:"POST",json:{data:{user_id:id,reason:why||"Bann (NicoTV)"}}},n+" gebannt ✓",BU)}
@@ -561,8 +569,8 @@ function banEnd(){clearTimeout(banT);var el=$("#ban");el.className="";el.innerHT
 function banFx(ch,secs){var k=String(ch).toLowerCase(),now=Date.now(),nm=cur&&cur.login&&cur.login.toLowerCase()==k?cur.name:ch;
  if(banAt[k]&&now-banAt[k]<60000)return toast(secs?"Timeout aktiv":"Du bist hier gebannt");banAt[k]=now;
  var el=$("#ban"),T=secs?"TIMEOUT":"GEBANNT",sub2=secs?"Du bist bei "+esc(nm)+" für "+(secs>=60?Math.round(secs/60)+" Min":secs+" s")+" stumm gestellt":"Du wurdest bei "+esc(nm)+" gebannt";
- el.innerHTML='<div class="bx"><div class="br"></div><div class="bh">🔒</div><div class="bt"><b>'+T+'</b><i>'+sub2+'</i></div></div>';
- var bx=el.firstChild;for(var i=0;i<8;i++){var sp=document.createElement("span"),a=Math.random()*6.283,d=18+Math.random()*28;sp.style.cssText="--dx:"+(Math.cos(a)*d).toFixed(1)+"vmin;--dy:"+(Math.sin(a)*d).toFixed(1)+"vmin;--r:"+Math.floor(Math.random()*720-360)+"deg;left:50%;top:58%;animation-delay:"+(.55+Math.random()*.1).toFixed(2)+"s";bx.appendChild(sp)}
+ el.innerHTML='<div class="bx"><div class="bf"></div><div class="br"></div><div class="bh">🔨</div><div class="bt"><b>'+T+'</b><i>'+sub2+'</i></div></div>';
+ var bx=el.firstChild;for(var i=0;i<22;i++){var sp=document.createElement("span"),a=Math.random()*6.283,d=25+Math.random()*45;sp.style.cssText="--dx:"+(Math.cos(a)*d).toFixed(1)+"vmin;--dy:"+(Math.sin(a)*d).toFixed(1)+"vmin;--r:"+Math.floor(Math.random()*720-360)+"deg;left:50%;top:58%;animation-delay:"+(.55+Math.random()*.1).toFixed(2)+"s";bx.appendChild(sp)}
  el.className="on";el.onclick=banEnd;clearTimeout(banT);banT=setTimeout(banEnd,4800);
  setTimeout(function(){try{var A=window.AudioContext||window.webkitAudioContext,x=new A(),o=x.createOscillator(),g=x.createGain();o.type="sine";o.frequency.setValueAtTime(110,x.currentTime);o.frequency.exponentialRampToValueAtTime(35,x.currentTime+.5);g.gain.setValueAtTime(.7,x.currentTime);g.gain.exponentialRampToValueAtTime(.001,x.currentTime+.6);o.connect(g);g.connect(x.destination);o.start();o.stop(x.currentTime+.65)}catch(e){}},550)}
 function favPoll(){if(!favs.length)return;gql("{users(logins:"+JSON.stringify(favs)+"){login displayName stream{id}}}").then(function(r){((r.data&&r.data.users)||[]).forEach(function(u){if(!u)return;var l=!!u.stream;if(favInit&&l&&!favLive[u.login]&&$("#player").style.display!="block")toast("🔴 "+u.displayName+" ist live!");favLive[u.login]=l});favInit=true}).catch(function(){})}
@@ -570,7 +578,7 @@ setInterval(favPoll,120000);setTimeout(favPoll,6000);
 function pm(t){$("#pm").textContent=t||""}
 function showOv(ms){$("#ov").className="glass show";clearTimeout(ovT);if(ms)ovT=setTimeout(hideOv,ms);if(!PH&&!$("#ov").contains(document.activeElement))$("#pc").focus()}
 function hideOv(){var a=document.activeElement;if(a&&a.tagName=="INPUT"&&$("#ov").contains(a)){clearTimeout(ovT);ovT=setTimeout(hideOv,5000);return}$("#ov").className="glass";if($("#ov").contains(a))a.blur()}
-function updFav(){$("#pf").textContent=favs.indexOf(cur.login)>-1?"★ Entfernen":"☆ Favorit";["pfo","pf","pch","pp","mi","pem","psub","pv"].forEach(function(i){$("#"+i).style.display=vod?"none":""});[].forEach.call(document.querySelectorAll(".vb"),function(e){e.style.display=vod?"inline-block":"none"});if(vod)$("#pmd").style.display="none";$("#pq").style.display=offl?"none":""}
+function updFav(){$("#pf").textContent=favs.indexOf(cur.login)>-1?"★ Entfernen":"☆ Favorit";["pfo","pf","pch","pp","mi","pem","pcm","psub","pv"].forEach(function(i){$("#"+i).style.display=vod?"none":""});[].forEach.call(document.querySelectorAll(".vb"),function(e){e.style.display=vod?"inline-block":"none"});if(vod)$("#pmd").style.display="none";$("#pq").style.display=offl?"none":""}
 function updPos(){$("#pp").textContent="Chat: "+POSN[set.pos]}
 var BD={g:{},c:{}};
 function bdAdd(j,m){var s=j&&j.badge_sets;for(var k in s){var v=s[k].versions;for(var n in v)m[k+"/"+n]=v[n].image_url_2x||v[n].image_url_1x}}
@@ -578,7 +586,7 @@ function pill(){var ch=$("#ch"),up=ch.scrollHeight-ch.scrollTop-ch.clientHeight>
 function chScroll(d){var ch=$("#ch");ch.scrollTop+=d*Math.round(ch.clientHeight*.6);pill()}
 function chDown(){var ch=$("#ch");ch.scrollTop=ch.scrollHeight;pill()}
 var mini=false,rt=0,retryFn=null;
-var APPV="2.19.1",perfOn=false,PQ=[],PT=0;
+var APPV="2.20.0",perfOn=false,PQ=[],PT=0;
 function sx(t){var sm={"/shrug":"¯\\_(ツ)_/¯","/tableflip":"(╯°□°)╯︵ ┻━┻","/unflip":"┬─┬ ノ( ゜-゜ノ)","/lenny":"( ͡° ͜ʖ ͡°)"},w=t.split(/\s+/)[0].toLowerCase();if(sm[w])return (t.substring(w.length).replace(/^\s+/,"")+" "+sm[w]).replace(/^\s+/,"");if(w=="/roll"){var n=Math.max(2,Math.min(1000,+t.split(/\s+/)[1]||100));return "🎲 "+(me?me.login:"")+" würfelt "+(1+Math.floor(Math.random()*n))+" (1-"+n+")"}return t}
 function perfCalc(){return set.pf==1||(!set.pf&&((navigator.deviceMemory&&navigator.deviceMemory<=3)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=4)))}
 function pushMsg(d){PQ.push(d);if(!PT)PT=setTimeout(flushMsg,perfOn?250:100)}
@@ -625,9 +633,18 @@ function diagDlg(){var out=[];function show(){$("#dt").innerHTML="<b>Diagnose</b
 var CMDS=[["/help","Alle Befehle anzeigen"],["/emotes","Emote-Menü öffnen 😀"],["/me","Aktion im Chat"],["/clip","Clip erstellen 🎬"],["/color","Namensfarbe ändern"],["/fav","Kanal zu Favoriten"],["/unfav","Aus Favoriten entfernen"],["/mini","Mini-Player"],["/close","Stream beenden"],["/sleep","Einschlaf-Timer in Min."],["/quality","Qualität wählen"],["/user","Kanal öffnen"],["/clearlocal","Chat hier leeren"],["/timeout","Nutzer Timeout",1],["/ban","Nutzer bannen",1],["/unban","Nutzer entbannen",1],["/clear","Chat löschen",1],["/slow","Slow-Modus",1],["/slowoff","Slow-Modus aus",1],["/followers","Follower-Modus",1],["/followersoff","Follower-Modus aus",1],["/subscribers","Sub-Modus",1],["/subscribersoff","Sub-Modus aus",1],["/emoteonly","Emote-Modus",1],["/emoteonlyoff","Emote-Modus aus",1],["/uniquechat","Unique-Chat",1],["/uniquechatoff","Unique-Chat aus",1],["/announce","Ankündigung",1],["/shoutout","Shoutout",1],["/raid","Raid starten",1],["/mod","Mod ernennen",1],["/unmod","Mod entfernen",1],["/vip","VIP ernennen",1],["/unvip","VIP entfernen",1]];
 CMDS.push(["/mods","Moderatoren anzeigen"],["/vips","VIPs anzeigen"],["/followage","Wie lange du folgst"],["/uptime","Wie lange der Stream läuft"],["/viewers","Zuschauerzahl"],["/title","Stream-Titel"],["/game","Kategorie"],["/whoami","Wer bin ich"],["/ping","Verbindung zu Twitch testen"],["/volume","Lautstärke 0-100"],["/speed","Tempo (z. B. 1.5)"],["/seek","Springen (Videos), z. B. 1:30"],["/home","Zur Startseite"],["/live","Live-Tab"],["/cats","Kategorien"],["/favs","Favoriten"],["/follows","Folge ich"],["/hist","Zuletzt gesehen"],["/settings","Einstellungen"],["/search","Suchen"],["/qr","Kanal als QR-Code"],["/ignore","Nutzer ausblenden"],["/unignore","Nutzer wieder zeigen"],["/block","Wort ausblenden"],["/unblock","Wort wieder zeigen"],["/notify","Live-Hinweise an/aus"],["/perf","Leistungsmodus an/aus/auto"],["/shrug","¯\\_(ツ)_/¯ anhängen"],["/tableflip","Tisch umwerfen"],["/unflip","Tisch zurück"],["/lenny","Lenny"],["/roll","Würfeln (z. B. /roll 20)"]);
 
+/* Befehle: Nutzungshinweise, Palette, Hilfe */
+var CU={me:"<text>",color:"<name|#hex>",sleep:"<min>",user:"<name>",timeout:"<name> [sec]",untimeout:"<name>",ban:"<name>",unban:"<name>",slow:"[sec]",followers:"[min]",announce:"<text>",shoutout:"<name>",raid:"<name>",mod:"<name>",unmod:"<name>",vip:"<name>",unvip:"<name>",volume:"<0-100>",speed:"<e.g. 1.5>",seek:"<1:30>",search:"<text>",ignore:"<name>",unignore:"<name>",block:"<word>",unblock:"<word>",notify:"on|off",perf:"on|off|auto",roll:"[max]"};
+CMDS.forEach(function(x){x[1]=x[1].replace(/\s*[\uD800-\uDBFF][\uDC00-\uDFFF]/g,"");x[3]=CU[x[0].slice(1)]||""});
+function cmdBtn(x){var b=document.createElement("div"),s=document.createElement("b");b.className="btn f";b.tabIndex=0;s.textContent=x[0];b.appendChild(s);if(x[3]){var u=document.createElement("em");u.textContent=" "+x[3];b.appendChild(u)}b.appendChild(document.createTextNode("  "+x[1]));b._fn=function(){cmdPick(x,1)};return b}
+function cmdPick(x,hint){if(!hint)closeDlg();var c=x[0].slice(1),i=$("#mi");if(!x[3]&&!hint&&appCmd(c,"",[]))return;i.value=x[0]+" ";$("#cmdl").style.display="none";setTimeout(function(){i.focus();if(window.kbOpen)kbOpen(i)},60)}
+function cmdDlg(mod){var l=CMDS.filter(function(x){return mod?x[2]:!x[2]}),b=l.map(function(x){return[x[0]+(x[3]?" "+x[3]:"")+" · "+x[1],function(){cmdPick(x,0)}]});
+ if(isMod)b.push([mod?"Normale Befehle":"Mod-Befehle",function(){closeDlg();setTimeout(function(){cmdDlg(!mod)},60)}]);b.push(["Schließen",closeDlg]);
+ dlg("<b>"+(mod?"Mod-Befehle":"Chat-Befehle")+"</b><small style=\"display:block;font-size:.6em\">OK = Befehl wählen</small>",b);$("#dbox").className="glass hb"}
+function cmdHint(){var v=$("#mi").value,l=$("#cmdl");if(v.charAt(0)!="/"||/\s/.test(v)){l.style.display="none";return}var q=v.toLowerCase(),m=CMDS.filter(function(x){return(!x[2]||isMod)&&x[0].indexOf(q)==0}).slice(0,10);if(!m.length){l.style.display="none";return}l.innerHTML="";m.forEach(function(x){l.appendChild(cmdBtn(x))});l.style.display="flex"}
 function appCmd(c,r,p){if(appCmd2(c,r,p))return true;
  if(c=="emotes"){emoDlg();return true}
- if(c=="help"){dlg("<b>Chat-Befehle</b><small class=\"hlp\">"+CMDS.filter(function(x){return !x[2]||isMod}).map(function(x){return "<span><b>"+esc(x[0])+"</b> "+esc(x[1])+"</span>"}).join("")+"</small>",[["Schließen",closeDlg]]);$("#dbox").className="glass hb";return true}
+ if(c=="help"){cmdDlg(0);return true}
  if(c=="fav"||c=="unfav"){if(!cur||!cur.login)return true;var i=favs.indexOf(cur.login);if(c=="fav"&&i<0)favs.push(cur.login);if(c=="unfav"&&i>-1)favs.splice(i,1);LS.setItem("nct_favs",JSON.stringify(favs));updFav();toast(c=="fav"?"Zu Favoriten hinzugefügt ★":"Aus Favoriten entfernt");return true}
  if(c=="mini"){minimize();return true}
  if(c=="close"){closePlayer();return true}
@@ -635,10 +652,9 @@ function appCmd(c,r,p){if(appCmd2(c,r,p))return true;
  if(c=="user"){if(!p[0]){toast("Beispiel: /user nicominecith");return true}open({login:p[0].replace(/^@/,"").toLowerCase(),name:p[0].replace(/^@/,"")},false);return true}
  if(c=="sleep"){var m=+p[0];clearTimeout(slpT);if(!m){si=0;$("#pz").textContent="Timer: Aus";toast("Einschlaf-Timer aus");return true}slpT=setTimeout(function(){toast("Gute Nacht! Der Einschlaf-Timer ist abgelaufen 🌙");closePlayer()},m*60000);$("#pz").textContent="Timer: "+m+" Min";toast("Ich schalte in "+m+" Minuten ab 🌙");return true}
  if(c=="quality"){var k=(p[0]||"").toLowerCase();if(!vars.length){toast("Qualitätswahl nicht verfügbar");return true}if(!k||k=="auto"){qi=vars.length-1;quality();return true}var ix=-1;vars.forEach(function(x,j){if(ix<0&&String(x.n).toLowerCase().indexOf(k)==0)ix=j});if(ix<0)toast("Qualität nicht gefunden. Verfügbar: "+vars.map(function(x){return x.n}).join(", "));else{qi=ix-1;quality()}return true}
- if(c=="clip"){if(!tok||!can("clips:edit")){toast("Dafür bitte unter ⚙ Konto neu anmelden");return true}if(!room){toast("Kanal wird noch geladen …");return true}api("clips?broadcaster_id="+room,{method:"POST"}).then(function(j){toast(j.data&&j.data[0]?"Clip erstellt 🎬 – in ca. 15 Sekunden abrufbar":(j.message||"Clip nicht möglich"))}).catch(function(){toast("Clip nicht möglich")});return true}
- if(c=="color"){if(!r){toast("Beispiel: /color blue oder /color #ff0000");return true}if(!me||!can("user:manage:chat_color")){toast("Dafür bitte unter ⚙ Konto neu anmelden");return true}api("chat/color?user_id="+me.uid+"&color="+enc(r.replace(/\s+/g,"")),{method:"PUT"}).then(function(j){toast(j._s>=200&&j._s<300?"Namensfarbe geändert ✓":(j.message||"Farbe nicht möglich"))}).catch(function(){toast("Farbe nicht möglich")});return true}
+ if(c=="clip"){if(!tok||!can("clips:edit")){toast("Dafür bitte in den Einstellungen unter Konto neu anmelden");return true}if(!room){toast("Kanal wird noch geladen …");return true}api("clips?broadcaster_id="+room,{method:"POST"}).then(function(j){toast(j.data&&j.data[0]?"Clip erstellt 🎬 – in ca. 15 Sekunden abrufbar":(j.message||"Clip nicht möglich"))}).catch(function(){toast("Clip nicht möglich")});return true}
+ if(c=="color"){if(!r){toast("Beispiel: /color blue oder /color #ff0000");return true}if(!me||!can("user:manage:chat_color")){toast("Dafür bitte in den Einstellungen unter Konto neu anmelden");return true}api("chat/color?user_id="+me.uid+"&color="+enc(r.replace(/\s+/g,"")),{method:"PUT"}).then(function(j){toast(j._s>=200&&j._s<300?"Namensfarbe geändert ✓":(j.message||"Farbe nicht möglich"))}).catch(function(){toast("Farbe nicht möglich")});return true}
  return false}
-function cmdHint(){var v=$("#mi").value,l=$("#cmdl");if(v.charAt(0)!="/"||/\s/.test(v)){l.style.display="none";return}var m=CMDS.filter(function(x){return (!x[2]||isMod)&&x[0].indexOf(v.toLowerCase())==0}).slice(0,8);if(!m.length){l.style.display="none";return}l.innerHTML="";m.forEach(function(x){var b=document.createElement("div");b.className="btn f";b.tabIndex=0;b.textContent=x[0]+"  "+x[1];b._fn=function(){var i=$("#mi");i.value=x[0]+" ";l.style.display="none";i.focus()};l.appendChild(b)});l.style.display="flex"}
 
 var BOTS=["nightbot","streamelements","streamlabs","moobot","fossabot","wizebot","soundalerts","commanderroot"];
 function fcats(){try{return JSON.parse(LS.getItem("nct_fcat")||"[]")}catch(e){return []}}
@@ -744,7 +760,7 @@ function act(a){snd("ok");var id=a.id;if(a._fn)return a._fn();if(id=="search")re
  var vt=a.getAttribute&&a.getAttribute("data-vt");if(vt!==null&&vt!==undefined&&vs.login)return videos(vs.login,vs.name,vt);var t=a.getAttribute&&a.getAttribute("data-tab");if(t){tab=t;load();return}
  if(id=="mi"){send(a);return}
  if(id=="pfo")return followAct();if(id=="pc")return closePlayer();if(id=="pq")return quality();if(id=="pz")return sleepT();if(id=="pmd")return modPanel();if(id=="ps")return playPause();var sk=a.getAttribute&&a.getAttribute("data-sk");if(sk)return seek(+sk);
- if(id=="pem")return emoDlg();
+ if(id=="pem")return emoDlg();if(id=="pcm")return cmdDlg(0);
  if(id=="psub")return subDlg();
  if(id=="rpb"){rpClr();$("#mi").focus();return}
  if(id=="pch"){chatOn=!chatOn;$("#ch").style.display=chatOn?"":"none";layout();return}
@@ -755,7 +771,7 @@ function act(a){snd("ok");var id=a.id;if(a._fn)return a._fn();if(id=="search")re
  if(it.set){var ix2=[].indexOf.call(grid.children,a);it.set.t();saveSet();applySet();settings(ix2);return}
  if(it.acct)return startLogin();if(it.out){logout();toast("Abgemeldet");return settings(0)}
  if(it.clip)return open(it,true);if(it.more2)return moreStreams();if(it.more)return videos(vs.login,vs.name,vs.type,vs.next);if(it.cat)return games(it);open(it,!!it.vod)}
-document.addEventListener("keydown",function(e){var k=e.keyCode,pl=($("#player").style.display=="block"&&!mini),a=document.activeElement,inp=a&&a.tagName=="INPUT",back=(k==461||k==27||(k==8&&!inp)),ovs=$("#ov").className.indexOf("show")>-1;
+document.addEventListener("keydown",function(e){var k=e.keyCode,pl=($("#player").style.display=="block"&&!mini),a=document.activeElement,inp=a&&a.tagName=="INPUT"&&!a.readOnly,back=(k==461||k==27||(k==8&&!inp)),ovs=$("#ov").className.indexOf("show")>-1;
  if(dlgOpen){if(k>=37&&k<=40){if(inp&&(k==37||k==39))return;e.preventDefault();move(k)}else if(k==13){e.preventDefault();if(a&&a._fn)a._fn()}else if(back){e.preventDefault();closeDlg()}return}
  if(selMode){if(k==38||k==40){e.preventDefault();selMove(k==38?-1:1)}else if(k==13){e.preventDefault();if(a&&a._u)modMenu(a)}else if(back||k==37||k==39){e.preventDefault();exitSel()}return}
  if(pl){
@@ -803,7 +819,7 @@ function tmo(p,ms){return new Promise(function(ok,no){var t=setTimeout(function(
 function getJ(u){return tmo(fetch(u,{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}),12000)}
 function repoPkg(url){return getJ(url).then(function(j){var l=(j&&j.packages)||[],p=null;l.forEach(function(x){if(x&&x.id==PID)p=x});if(!p)return null;if(p.manifest){p.manifest._base=url;return p.manifest}
   if(p.manifestUrl)return getJ(p.manifestUrl).then(function(m){m._base=p.manifestUrl;return m});return null}).then(function(m){if(m)m._repo=url;return m})}
-function updBadge(){var b=$('[data-tab="set"]');if(b)b.textContent=UPD?"⚙ 🔔":"⚙"}
+function updBadge(){var b=$("#setb");if(b)b.className=b.className.replace(" upd","")+(UPD?" upd":"")}
 function checkUpd(manual){if(chkBusy)return;chkBusy=1;if(manual)toast("Suche nach Updates …");
  var rs=repos(),best=null,ok=0,i=0;
  function fin(){chkBusy=0;try{LS.setItem("nct_uc",Date.now())}catch(e){}
@@ -833,6 +849,19 @@ function addRepoDlg(){dlg('Repository hinzufügen<small>Link zur .json-Datei ode
   toast("Prüfe …");getJ(v).then(function(j){if(!j||!j.packages)throw 0;var r=repos().slice();r.push(v);set.rp=r;saveSet();closeDlg();repoView(r.length);toast("Hinzugefügt ✓")},function(){toast("Kein gültiges Repository")})}],["Abbrechen",closeDlg]]);$("#frp").focus()}
 function updInit(){if(UPD&&vcmp(UPD.v,APPV)<=0){UPD=null;try{LS.removeItem("nct_upd")}catch(e){}}updBadge();
  setTimeout(function(){var last=0;try{last=+LS.getItem("nct_uc")||0}catch(e){}if(set.ua&&(Date.now()-last>216e5||UPD))checkUpd(0)},6000)}
+/* TV: Tastatur erst nach OK */
+var TVM=!/(^| )(phone|tablet)( |$)/.test(document.documentElement.className);
+function kbLock(e){if(!TVM||!e||e.tagName!="INPUT"||e.readOnly||e._kb)return;var t=e.type;if(t=="checkbox"||t=="radio"||t=="button"||t=="range")return;e._kb=1;e.readOnly=true}
+function kbOpen(e){if(!e||!e._kb||!e.readOnly)return false;e._op=1;e.readOnly=false;e.blur();setTimeout(function(){e.focus();e._op=0;try{var n=e.value.length;e.setSelectionRange(n,n)}catch(x){}},40);return true}
+function kbScan(r){[].forEach.call((r||document).querySelectorAll("input"),kbLock)}
+if(TVM){kbScan();new MutationObserver(function(ms){for(var i=0;i<ms.length;i++)for(var j=0;j<ms[i].addedNodes.length;j++){var n=ms[i].addedNodes[j];if(n.nodeType==1){if(n.tagName=="INPUT")kbLock(n);else if(n.querySelectorAll)kbScan(n)}}}).observe(document.body,{childList:true,subtree:true});
+ document.addEventListener("focusin",function(e){kbLock(e.target)},true);
+ document.addEventListener("focusout",function(e){var t=e.target;if(t&&t._kb&&!t.readOnly&&!t._op)t.readOnly=true},true);
+ document.addEventListener("keydown",function(e){var a=document.activeElement,k=e.keyCode;if(!a||!a._kb)return;
+  if(k==13&&a.readOnly){e.preventDefault();e.stopImmediatePropagation();kbOpen(a);return}
+  if(!a.readOnly&&(k==13||k==461||k==27))setTimeout(function(){if(a._kb&&document.activeElement===a)a.readOnly=true},0)},true);
+ document.addEventListener("click",function(e){var t=e.target;if(t&&t._kb&&t.readOnly)kbOpen(t)},true)}
+window.addEventListener("scroll",function(){if(window.pageXOffset)window.scrollTo(0,window.pageYOffset)});
 /* Emote-Menü: Twitch + 7TV + BetterTTV (7TV/BTTV folgen den Einstellungen) */
 var EMT="tw",EMQ="",TW={room:"",g:[],c:[],u:[],ok:0,own:0};
 function twE(a){return (a||[]).map(function(e){return {n:e.name,id:e.id,t:e.emote_type,tr:e.tier,u:"https://static-cdn.jtvnw.net/emoticons/v2/"+e.id+"/default/dark/2.0"}})}
@@ -848,7 +877,7 @@ function emoList(t){var o=[],seen={};function add(a){a.forEach(function(e){if(!s
  return o}
 function emoGrid(){var g=$("#emg"),n=$("#emn");if(!g)return;g.innerHTML="";var q=EMQ.toLowerCase(),l=emoList(EMT).filter(function(e){return !q||e.n.toLowerCase().indexOf(q)>-1}),m=l.length>200;l=l.slice(0,200);
  l.forEach(function(e){var b=document.createElement("div"),im=document.createElement("img");b.className="btn f emi";b.tabIndex=0;b.title=e.n;im.src=e.u;im.alt=e.n;b.appendChild(im);if(e.lk){b.className+=" lk";var lm=document.createElement("span");lm.className="lkm";lm.textContent="🔒";b.appendChild(lm)}b._fn=function(){if(e.lk)return lockDlg(e);var i=$("#mi"),v=i.value;i.value=v+(v&&!/\s$/.test(v)?" ":"")+e.n+" ";toast(e.n+" eingefügt")};g.appendChild(b)});
- n.textContent=l.length?(m?"Zeige 200 – mit der Suche eingrenzen":"")+(EMT=="tw"&&!TW.own&&tok?" · Für deine eigenen Emotes (z. B. andere Kanäle) unter ⚙ Konto neu anmelden":""):(EMT=="tw"&&!tok?"Für Twitch-Emotes bitte anmelden":(q?"Nichts gefunden":"Keine Emotes geladen"));if(l.some(function(e){return e.lk}))n.textContent=(n.textContent?n.textContent+" · ":"")+"🔒 = noch nicht freigeschaltet – antippen"}
+ n.textContent=l.length?(m?"Zeige 200 – mit der Suche eingrenzen":"")+(EMT=="tw"&&!TW.own&&tok?" · Für deine eigenen Emotes (z. B. andere Kanäle) in den Einstellungen unter Konto neu anmelden":""):(EMT=="tw"&&!tok?"Für Twitch-Emotes bitte anmelden":(q?"Nichts gefunden":"Keine Emotes geladen"));if(l.some(function(e){return e.lk}))n.textContent=(n.textContent?n.textContent+" · ":"")+"🔒 = noch nicht freigeschaltet – antippen"}
 function emoDraw(f){var d=$("#db"),tabs=[["tw","Twitch"]];if(set.s7)tabs.push(["s7","7TV"]);if(set.bt)tabs.push(["bt","BetterTTV"]);if(!tabs.some(function(t){return t[0]==EMT}))EMT="tw";d.innerHTML="";
  var tb=document.createElement("div");tb.id="emt";tabs.forEach(function(t){var b=document.createElement("div");b.className="btn f"+(t[0]==EMT?" on":"");b.tabIndex=0;b.textContent=t[1];b._fn=function(){EMT=t[0];emoDraw(1)};tb.appendChild(b)});d.appendChild(tb);
  var q=document.createElement("input");q.id="emq";q.className="btn f";q.placeholder="Suchen …";q.value=EMQ;q.setAttribute("autocomplete","off");q.addEventListener("input",function(){EMQ=q.value;emoGrid()});d.appendChild(q);

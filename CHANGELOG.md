@@ -1,9 +1,13 @@
-## 2.19.1
-- Reworked the ban/timeout overlay into a smoother, lightweight lock animation for TV screens.
-- Kept the ban overlay animated in performance mode without re-enabling other expensive effects.
-- Added an explicit launcher visibility setting and a clearer Homebrew Channel app description.
-
 # Changelog
+
+## 2.20.0 (release v1.9.0)
+- New: the top bar no longer overflows the screen. The settings button is a real icon (the old emoji did not render on the TV) and the bar fits at any width, including after leaving a stream.
+- New: on TVs the on-screen keyboard only opens after you press OK on a text field (search, chat, dialogs); Back/Enter closes it again. Phones and tablets are unchanged.
+- New: chat commands reworked: one catalog with usage hints, hints while typing `/`, a **/ Commands** button in the player and a full, selectable command list in `/help` (mod commands for mods).
+- New: GitHub Actions workflow builds the signed Android APK and the webOS IPK on every release and refreshes the Homebrew Channel manifest.
+- New: Homebrew Channel listing with description, banner and screenshots (`repo/description.html`, `repo/assets/`).
+- Fix: horizontal page shift after closing the player.
+- Fix: removed emoji from texts that could not be displayed on the TV (settings hint texts now say "in Settings").
 
 ## 2.19.0 (release v1.8.0)
 - New: live notifications for channels you follow on Twitch. A card with profile picture, name, stream title, category and "is now live" slides in at the top right for a few seconds, on every screen (including during playback).

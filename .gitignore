@@ -3,3 +3,8 @@ tools/key.pem
 tools/cert.pem
 *.keystore
 .DS_Store
+android/app/src/main/assets/
+android/app/build/
+android/.gradle/
+android/local.properties
+*.apk

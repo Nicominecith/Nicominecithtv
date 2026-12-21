@@ -1,15 +1,15 @@
 {
   "id": "com.nico.nicotv",
-  "version": "2.19.1",
+  "version": "2.20.0",
   "type": "web",
   "title": "Nicominecith TV",
-  "appDescription": "Twitch auf deinem LG webOS-Fernseher: Live-Streams ansehen, im Chat schreiben, 7TV- und BetterTTV-Emotes nutzen, Lieblingskan\u00e4le verfolgen und Live-Benachrichtigungen erhalten. Mit praktischen Moderationsfunktionen.",
+  "appDescription": "Lean Twitch client: chat, emotes, live alerts",
   "iconUri": "https://raw.githubusercontent.com/Nicominecith/Nicominecithtv/main/webos/largeIcon.png",
   "sourceUrl": "https://github.com/Nicominecith/Nicominecithtv",
   "rootRequired": false,
   "ipkUrl": "https://github.com/Nicominecith/Nicominecithtv/releases/latest/download/NicominecithTV_WebOS_based_TV.ipk",
-  "ipkSize": 282744,
+  "ipkSize": 284356,
   "ipkHash": {
-    "sha256": "7aa1124b2449c482494e2ff77edaab314faea1415c884b7eee8d51901a31ba36"
+    "sha256": "00429f6cacc137c632aa3d8d7eecaca628116e3accb5c3fb590509702b7687ac"
   }
 }

@@ -1,0 +1,38 @@
+plugins {
+    id 'com.android.application'
+}
+
+def vName = project.findProperty('appVersionName') ?: '0.0.0'
+def vCode = (project.findProperty('appVersionCode') ?: '1') as int
+
+android {
+    namespace 'com.nico.nicotv'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.nico.nicotv'
+        minSdk 21
+        targetSdk 34
+        versionCode vCode
+        versionName vName
+    }
+
+    // Signing: CI can override with secrets (KS_FILE, KS_PASS, KS_ALIAS); otherwise the committed sideload key is used,
+    // so every build is signed with the same key and APK updates install over each other.
+    signingConfigs {
+        release {
+            storeFile file(System.getenv('KS_FILE') ?: '../signing/nicotv.jks')
+            storePassword System.getenv('KS_PASS') ?: 'nicotv-sideload'
+            keyAlias System.getenv('KS_ALIAS') ?: 'nicotv'
+            keyPassword System.getenv('KS_PASS') ?: 'nicotv-sideload'
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+    }
+}
+// The web app (android/www) is copied to app/src/main/assets/www before the build (see .github/workflows/release.yml).

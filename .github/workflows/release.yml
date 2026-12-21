@@ -1,0 +1,81 @@
+name: Build release (IPK + APK)
+
+# Runs when you publish a GitHub release (or manually from the Actions tab).
+# It builds the webOS IPK and the Android APK, attaches both to the release
+# and commits the refreshed Homebrew Channel manifest (repo/) to the default branch.
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+
+      - name: Read version
+        id: v
+        run: |
+          VER=$(python3 -c "import json;print(json.load(open('webos/appinfo.json'))['version'])")
+          CODE=$(python3 -c "a,b,c=[int(x) for x in '$VER'.split('.')];print(a*10000+b*100+c)")
+          echo "ver=$VER" >> "$GITHUB_OUTPUT"
+          echo "code=$CODE" >> "$GITHUB_OUTPUT"
+
+      - name: Build webOS IPK and Homebrew Channel manifest
+        run: python3 tools/build.py ipk
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Optional private signing key
+        env:
+          KS_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KS_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KS_ALIAS_IN: ${{ secrets.ANDROID_KEY_ALIAS }}
+        run: |
+          if [ -n "$KS_B64" ]; then
+            echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/release.jks"
+            echo "KS_FILE=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
+            echo "KS_PASS=$KS_PASSWORD" >> "$GITHUB_ENV"
+            echo "KS_ALIAS=$KS_ALIAS_IN" >> "$GITHUB_ENV"
+          fi
+
+      - name: Build Android APK
+        run: |
+          mkdir -p android/app/src/main/assets
+          rm -rf android/app/src/main/assets/www
+          cp -r android/www android/app/src/main/assets/www
+          gradle -p android :app:assembleRelease -PappVersionName=${{ steps.v.outputs.ver }} -PappVersionCode=${{ steps.v.outputs.code }}
+          cp android/app/build/outputs/apk/release/app-release.apk dist/NicominecithTV.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NicominecithTV-${{ steps.v.outputs.ver }}
+          path: |
+            dist/NicominecithTV.apk
+            dist/NicominecithTV_WebOS_based_TV.ipk
+
+      - name: Attach to release
+        if: github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release upload "${{ github.event.release.tag_name }}" dist/NicominecithTV.apk dist/NicominecithTV_WebOS_based_TV.ipk --clobber
+
+      - name: Commit refreshed Homebrew Channel manifest
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add repo
+          git diff --cached --quiet || (git commit -m "chore: update Homebrew Channel manifest for ${{ steps.v.outputs.ver }}" && git push)
