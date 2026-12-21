@@ -1,3 +1,6 @@
+## 2.22.0
+- YouTube mode: top bar switch, device code sign-in, live lists, search, player, live chat, subscribe, favorites
+
 ## 2.21.0
 - AFK screen follows the app language, new animation
 - All emojis rendered as SVG
