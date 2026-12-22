@@ -1,0 +1,3 @@
+{"name":"nicotv","productName":"Nicominecith TV","version":"0.0.0","description":"Nicominecith TV desktop","author":"Nicominecith","main":"main.js",
+"devDependencies":{"electron":"33.4.11","electron-builder":"25.1.8"},
+"build":{"appId":"com.nico.nicotv","files":["main.js","app/**"],"linux":{"target":"AppImage","icon":"icon512.png","category":"AudioVideo"},"artifactName":"NicominecithTV-${version}-x86_64.AppImage"}}
