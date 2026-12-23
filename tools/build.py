@@ -63,7 +63,7 @@ def write_repo(ver, blob):
     short = "Lean Twitch client: chat, emotes, live alerts"
     man = {"id": ai["id"], "version": ver, "type": "web", "title": ai["title"],
            "appDescription": short, "iconUri": RAW + "/webos/largeIcon.png", "sourceUrl": "https://github.com/" + GH,
-           "rootRequired": False, "ipkUrl": "https://github.com/%s/releases/latest/download/%s" % (GH, IPK_ASSET),
+           "rootRequired": False, "ipkUrl": "https://github.com/%s/releases/download/v%s/%s" % (GH, ver, IPK_ASSET),
            "ipkSize": len(blob), "ipkHash": {"sha256": hashlib.sha256(blob).hexdigest()}}
     pkg = {"id": ai["id"], "title": ai["title"], "shortDescription": short, "iconUri": man["iconUri"],
            "fullDescriptionUrl": RAW + "/repo/description.html",
