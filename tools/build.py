@@ -60,7 +60,7 @@ def build_ipk():
 def write_repo(ver, blob):
     """Write repo/nicotv.repo.json in Homebrew Channel format (version, size and SHA-256 of the freshly built IPK)."""
     ai = json.load(open(os.path.join(ROOT, "webos", "appinfo.json")))
-    short = "Lean Twitch client: chat, emotes, live alerts"
+    short = "Twitch & YouTube client: live, videos, chat, alerts"
     man = {"id": ai["id"], "version": ver, "type": "web", "title": ai["title"],
            "appDescription": short, "iconUri": RAW + "/webos/largeIcon.png", "sourceUrl": "https://github.com/" + GH,
            "rootRequired": False, "ipkUrl": "https://github.com/%s/releases/download/v%s/%s" % (GH, ver, IPK_ASSET),

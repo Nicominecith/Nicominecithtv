@@ -1,3 +1,12 @@
+## 2.24.1
+- New Homebrew Channel description, screenshots and banner
+- More English texts in YouTube mode
+
+## 2.24.0
+- YouTube uses the Twitch top bar, cards, sign-in dialog and alerts
+- YouTube videos (new uploads, search, categories), category tiles
+- In-app bell per channel: alerts for new videos
+
 ## 2.23.9
 - Fix: YouTube sign-in calls the Netlify function directly (HTTP 400 missing form)
 
