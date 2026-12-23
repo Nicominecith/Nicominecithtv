@@ -1,3 +1,6 @@
+## 2.23.3
+- YouTube mode now looks like the Twitch view; clearer sign-in errors; privacy page updated
+
 ## 2.23.1
 - Privacy policy page
 
