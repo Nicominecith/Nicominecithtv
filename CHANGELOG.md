@@ -1,3 +1,6 @@
+## 2.23.8
+- Fix: Twitch→YouTube switch with the TV remote; start question appears after the boot animation and follows the app language
+
 ## 2.23.7
 - Fix: player bar position (Bar/Leiste button) now works with the TV remote
 
