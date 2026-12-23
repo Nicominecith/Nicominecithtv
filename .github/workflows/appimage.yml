@@ -31,3 +31,27 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh release upload "${{ github.event.release.tag_name || inputs.tag }}" desktop/dist/*.AppImage --clobber
+  windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.release.tag_name || inputs.tag }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Build Windows exe
+        working-directory: desktop
+        run: |
+          rm -rf app && cp -r ../webos app
+          VER=$(python -c 'import json;print(json.load(open("app/appinfo.json"))["version"])')
+          npm version "$VER" --no-git-tag-version --allow-same-version
+          npm install --no-audit --no-fund
+          npx electron-builder --win portable
+      - name: Upload to release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "${{ github.event.release.tag_name || inputs.tag }}" desktop/dist/*-portable.exe --clobber

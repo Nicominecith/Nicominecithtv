@@ -1,3 +1,12 @@
+## 2.23.7
+- Fix: player bar position (Bar/Leiste button) now works with the TV remote
+
+## 2.23.6
+- Fix: streams on PC (hls.js is loaded automatically where the browser cannot play HLS); Windows portable .exe build
+
+## 2.23.5
+- Fix: remote navigation in YouTube mode; first start asks Twitch or YouTube as default
+
 ## 2.23.4
 - Fix: Homebrew "Invalid file checksum" (manifest now points to the exact release file)
 - New banner and YouTube screenshot, updated description

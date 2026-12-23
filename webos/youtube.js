@@ -17,6 +17,7 @@ knob(btn("",function(){mode(false)},head),true);
 var tabs={};[["subs","Abos live"],["top","Entdecken"],["fav","Favoriten"],["cat","Kategorien"]].forEach(function(t){tabs[t[0]]=btn(t[1],function(){show(t[0])},head)});
 var q=el("input","btn f");q.placeholder="YouTube-Livestreams suchen…";head.appendChild(q);
 var nb=btn("",function(){put("alerts",!get("alerts",{v:1}).v?{v:1}:{v:0});nl();watch()},head);function nl(){nb.textContent="Live-Meldungen: "+(get("alerts",{v:1}).v?"Ein":"Aus")}nl();
+var sb=btn("",function(){put("start",get("start","tw")=="yt"?"tw":"yt");sl()},head);function sl(){sb.textContent="Start: "+(get("start","tw")=="yt"?"YouTube":"Twitch")}sl();
 var lb=btn("Anmelden",function(){get("tok")?logout():login()},head);
 vid.appendChild(frame);vid.appendChild(ctr);chat.appendChild(log);chat.appendChild(inp);inp.placeholder="Nachricht schreiben …";inp.maxLength=200;
 play.appendChild(vid);play.appendChild(chat);[head,msg,grid,play].forEach(function(n){root.appendChild(n)});document.body.appendChild(root);
@@ -81,12 +82,19 @@ function send(){var t=inp.value.trim(),id=cur&&(cur.liveStreamingDetails||{}).ac
 /* ---- Umschalter und Fernbedienung ---- */
 function mode(y){on=y;put("on",y);root.style.display=y?"flex":"none";clearTimeout(pollT);
  if(y){var pl=document.getElementById("player"),x=document.getElementById("pc");if(pl&&pl.style.display=="block"&&x)x.click();lb.textContent=get("tok")?"Abmelden":"Anmelden";show(tab);tabs[tab].focus()}else{stop();sw.focus()}}
-function move(k){var a=document.activeElement,l=[].filter.call(root.querySelectorAll(".yf"),function(n){return n.offsetParent});if(l.indexOf(a)<0)return l[0]&&l[0].focus();
+function move(k){var a=document.activeElement,l=[].filter.call(root.querySelectorAll(".f"),function(n){return n.offsetParent});if(l.indexOf(a)<0)return l[0]&&l[0].focus();
  var r=a.getBoundingClientRect(),best,bd=1e9;l.forEach(function(n){var s=n.getBoundingClientRect(),dx=s.left+s.width/2-r.left-r.width/2,dy=s.top+s.height/2-r.top-r.height/2,main=k==37?-dx:k==39?dx:k==38?-dy:dy,off=k==37||k==39?Math.abs(dy):Math.abs(dx);if(n!==a&&main>5&&main+off*3<bd){bd=main+off*3;best=n}});if(best){best.focus();best.scrollIntoView({block:"nearest"})}}
 window.addEventListener("keydown",function(e){if(!on)return;e.stopPropagation();var k=e.keyCode,a=document.activeElement,typing=a&&a.tagName=="INPUT"&&!a.readOnly;
  if(k==461||k==27||(k==8&&!typing)){e.preventDefault();cur?show(tab):mode(false)}
  else if(k==13){e.preventDefault();if(a&&a.readOnly)a.click();else if(a===q){q.blur();q.focus();if(q.value.trim())show("top",q.value.trim())}else if(a===inp)send();else if(a&&!typing)a.click()}
  else if(k>=37&&k<=40&&!(typing&&a.value&&(k==37||k==39))){e.preventDefault();move(k)}},true);
+var cho=el("div","glass");cho.style.cssText="position:fixed;z-index:10001;left:50%;top:50%;margin:-150px 0 0 -330px;width:660px;padding:34px;text-align:center;display:none;background:#1b1424";
+cho.appendChild(el("b",0,"Womit starten? / Start with?"));cho.firstChild.style.cssText="display:block;font-size:30px;margin-bottom:26px";
+function pick(v){put("start",v);cho.style.display="none";sl();if(v=="yt")mode(true)}
+var c1=btn("Twitch",function(){pick("tw")},cho),c2=btn("YouTube",function(){pick("yt")},cho);c1.style.margin=c2.style.margin="0 12px";
+document.body.appendChild(cho);
+window.addEventListener("keydown",function(e){if(cho.style.display!="block")return;e.preventDefault();e.stopImmediatePropagation();var k=e.keyCode;if(k==37||k==39||k==38||k==40)(document.activeElement===c1?c2:c1).focus();else if(k==13)(document.activeElement===c2?c2:c1).click()},true);
+function chooser(){cho.style.display="block";setTimeout(function(){c1.focus()},400)}
 var sw=knob(el("div","btn f"),false);sw.tabIndex=0;sw.id="ytsw";sw.onclick=function(){mode(true)};
 var bar=document.getElementById("bar");if(bar)bar.insertBefore(sw,document.getElementById("search"));
 var note=el("div"),known=null,wT=0,nT=0,queue=[];note.id="ytn";document.body.appendChild(note);
@@ -95,5 +103,5 @@ function toast(){if(nT||!queue.length)return;var v=queue.shift(),s=v.snippet;api
 function watch(){clearTimeout(wT);if(!get("alerts",{v:1}).v){known=null;return}wT=setTimeout(watch,900000);if(!get("tok"))return;
  load("subs").then(function(a){return load("fav").then(function(b){var first=!known;known=known||{};a.concat(b).forEach(function(v){if(!known[v.id]){known[v.id]=1;if(!first)queue.push(v)}});toast()})}).catch(function(){})}
 watch();
-if(get("on",false))setTimeout(function(){mode(true)},300);
+if(!get("start",null))setTimeout(chooser,300);else if(get("start")=="yt")setTimeout(function(){mode(true)},300);
 })();

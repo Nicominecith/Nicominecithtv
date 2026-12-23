@@ -599,7 +599,7 @@ function pill(){var ch=$("#ch"),up=ch.scrollHeight-ch.scrollTop-ch.clientHeight>
 function chScroll(d){var ch=$("#ch");ch.scrollTop+=d*Math.round(ch.clientHeight*.6);pill()}
 function chDown(){var ch=$("#ch");ch.scrollTop=ch.scrollHeight;pill()}
 var mini=false,rt=0,retryFn=null;
-var APPV="2.23.4",perfOn=false,PQ=[],PT=0;
+var APPV="2.23.7",perfOn=false,PQ=[],PT=0;
 function sx(t){var sm={"/shrug":"¯\\_(ツ)_/¯","/tableflip":"(╯°□°)╯︵ ┻━┻","/unflip":"┬─┬ ノ( ゜-゜ノ)","/lenny":"( ͡° ͜ʖ ͡°)"},w=t.split(/\s+/)[0].toLowerCase();if(sm[w])return (t.substring(w.length).replace(/^\s+/,"")+" "+sm[w]).replace(/^\s+/,"");if(w=="/roll"){var n=Math.max(2,Math.min(1000,+t.split(/\s+/)[1]||100));return "🎲 "+(me?me.login:"")+" würfelt "+(1+Math.floor(Math.random()*n))+" (1-"+n+")"}return t}
 function perfCalc(){return set.pf==1||(!set.pf&&((navigator.deviceMemory&&navigator.deviceMemory<=3)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=4)))}
 function pushMsg(d){PQ.push(d);if(!PT)PT=setTimeout(flushMsg,perfOn?250:100)}
@@ -769,7 +769,7 @@ function vis(){var pl=($("#player").style.display=="block"&&!mini);return [].fil
 function move(k){var a=document.activeElement,l=vis();if(l.indexOf(a)<0)return l[0]&&l[0].focus();var r=a.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,best=null,bs=1e9;
  l.forEach(function(e){if(e===a)return;var b=e.getBoundingClientRect(),x=b.left+b.width/2-cx,y=b.top+b.height/2-cy,ok=k==37?x<-10:k==39?x>10:k==38?y<-10:y>10;if(!ok)return;var h=k==37||k==39,s=(h?Math.abs(x):Math.abs(y))+(h?Math.abs(y):Math.abs(x))*3;if(s<bs){bs=s;best=e}});
  if(best){best.focus();if(/(^| )card( |$)/.test(best.className))best.scrollIntoView({block:"center"});else if(k==38)window.scrollTo(0,0)}}
-function act(a){snd("ok");var id=a.id;if(a._fn)return a._fn();if(id=="search")return search(a.value);if(id=="li")return startLogin();if(id=="pmn")return minimize();if(id=="ppip")return pip();if(id=="mxb")return expandMini();if(id=="lgn")return tok?ownCh():startLogin();
+function act(a){snd("ok");var id=a.id;if(a._fn)return a._fn();if(id=="search")return search(a.value);if(id=="li")return startLogin();if(id=="pmn")return minimize();if(id=="pbp")return barNext();if(id=="ppip")return pip();if(id=="mxb")return expandMini();if(id=="lgn")return tok?ownCh():startLogin();
  var s=a.getAttribute&&a.getAttribute("data-sf");if(s&&lastS){sf=s;var ix=["all","ch","ca"].indexOf(s);renderSearch();var cs=grid.querySelectorAll(".chips .f");cs[ix].focus();return}
  var vt=a.getAttribute&&a.getAttribute("data-vt");if(vt!==null&&vt!==undefined&&vs.login)return videos(vs.login,vs.name,vt);var t=a.getAttribute&&a.getAttribute("data-tab");if(t){tab=t;load();return}
  if(id=="mi"){send(a);return}
@@ -1021,4 +1021,4 @@ $("#ch").addEventListener("scroll",pill);$("#mi").addEventListener("input",cmdHi
 load();oUpd();setTimeout(function(){toast("Willkommen bei Nicominecith TV 👋")},3600);if(set.bm!=2)boot(bootNum());updInit();
 
 })();
-</script><script src="youtube.js"></script></body></html>
+</script><script src="youtube.js"></script><script src="hlsfix.js"></script></body></html>
