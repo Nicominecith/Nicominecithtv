@@ -1,15 +1,15 @@
 {
   "id": "com.nico.nicotv",
-  "version": "2.23.8",
+  "version": "2.23.9",
   "type": "web",
   "title": "Nicominecith TV",
   "appDescription": "Lean Twitch client: chat, emotes, live alerts",
   "iconUri": "https://raw.githubusercontent.com/Nicominecith/Nicominecithtv/main/webos/largeIcon.png",
   "sourceUrl": "https://github.com/Nicominecith/Nicominecithtv",
   "rootRequired": false,
-  "ipkUrl": "https://github.com/Nicominecith/Nicominecithtv/releases/download/v2.23.8/NicominecithTV_WebOS_based_TV.ipk",
-  "ipkSize": 419870,
+  "ipkUrl": "https://github.com/Nicominecith/Nicominecithtv/releases/download/v2.23.9/NicominecithTV_WebOS_based_TV.ipk",
+  "ipkSize": 419922,
   "ipkHash": {
-    "sha256": "54caabfcd546d337f3f6cee9474c2129d3f82a9f6d876c2d9f82f636e0a97b5c"
+    "sha256": "98d9146abc605c6b2bd9649d07454a6f4329cca875c5b2b8a2c0ba4fc12b79b7"
   }
 }

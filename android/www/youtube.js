@@ -31,17 +31,17 @@ function form(url,o){return fetch(url,{method:"POST",headers:{"Content-Type":"ap
 function askKeys(){stop();grid.innerHTML="";var a=el("input","btn f"),b=el("input","btn f");a.placeholder="Client-ID";b.placeholder="Client-Secret";grid.appendChild(a);grid.appendChild(b);lock(a);lock(b);
  btn("Speichern",function(){put("keys",{id:a.value.trim(),sec:b.value.trim()});login()},grid);say("Einmalig: OAuth-Client vom Typ „TVs and Limited Input devices“ eintragen.");a.focus()}
 function login(){var k={};clearTimeout(pollT);
- form(AUTH+"/device",{}).then(function(d){
+ form(AUTH+"/.netlify/functions/auth?a=device",{}).then(function(d){
   if(!d.device_code){put("keys",{});return say("Fehler: "+(d.error_description||d.error||d.error_code))}
   grid.innerHTML="";say("Öffne "+d.verification_url+" am Handy und gib diesen Code ein:\n\n"+d.user_code);
   var wait=(d.interval||5)*1000,end=Date.now()+d.expires_in*1000;
   (function poll(){pollT=setTimeout(function(){if(Date.now()>end)return say("Code abgelaufen. Bitte neu anmelden.");
-   form(AUTH+"/token",{device_code:d.device_code}).then(function(t){
+   form(AUTH+"/.netlify/functions/auth?a=token",{device_code:d.device_code}).then(function(t){
     if(t.access_token){save(t);cache={};say("");show("subs");watch()}else if(t.error=="authorization_pending")poll();else if(t.error=="slow_down"){wait+=5000;poll()}else say("Anmeldung fehlgeschlagen: "+t.error)},poll)},wait)})()
  }).catch(function(e){say("Keine Verbindung zum Anmelde-Dienst: "+e.message)})}
 function save(t){var o=get("tok",{});put("tok",{a:t.access_token,r:t.refresh_token||o.r,x:Date.now()+(t.expires_in-60)*1000});lb.textContent="Abmelden"}
 function token(){var t=get("tok");if(!t)return Promise.reject(Error("Bitte bei YouTube anmelden."));if(Date.now()<t.x)return Promise.resolve(t.a);var k=keys();
- return form(AUTH+"/token",{refresh_token:t.r}).then(function(n){if(!n.access_token){logout();throw Error("Sitzung abgelaufen, bitte neu anmelden.")}save(n);return n.access_token})}
+ return form(AUTH+"/.netlify/functions/auth?a=token",{refresh_token:t.r}).then(function(n){if(!n.access_token){logout();throw Error("Sitzung abgelaufen, bitte neu anmelden.")}save(n);return n.access_token})}
 function logout(){try{LS.removeItem("yt_tok")}catch(e){}cache={};known=null;clearTimeout(pollT);lb.textContent="Anmelden";stop();grid.innerHTML="";say("Abgemeldet.")}
 function api(path,params,body,method){return token().then(function(a){var o={method:method||(body?"POST":"GET"),headers:{Authorization:"Bearer "+a}};if(body){o.body=JSON.stringify(body);o.headers["Content-Type"]="application/json"}
  return fetch(API+path+"?"+new URLSearchParams(params),o).then(function(r){return r.status==204?{}:r.json()}).then(function(j){if(j.error)throw Error(/quota/i.test(j.error.message)?"Tageslimit der YouTube-API erreicht.":j.error.message);return j})})}

@@ -1,3 +1,6 @@
+## 2.23.9
+- Fix: YouTube sign-in calls the Netlify function directly (HTTP 400 missing form)
+
 ## 2.23.8
 - Fix: Twitch→YouTube switch with the TV remote; start question appears after the boot animation and follows the app language
 
