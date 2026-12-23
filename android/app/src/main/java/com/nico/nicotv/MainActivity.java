@@ -14,6 +14,14 @@ import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.FrameLayout;
 
+import androidx.webkit.WebViewCompat;
+import androidx.webkit.WebViewFeature;
+
+import java.io.IOException;
+import java.io.InputStream;
+import java.util.Collections;
+import java.util.Scanner;
+
 /** Thin WebView shell that loads the bundled web app (assets/www/index.html). */
 public class MainActivity extends Activity {
     private WebView web;
@@ -73,6 +81,14 @@ public class MainActivity extends Activity {
                 hideCustom();
             }
         });
+        // Werbeblocker und Tonspur-Wahl im YouTube-Frame (braucht eine aktuelle Android System WebView)
+        if (WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)) {
+            try (InputStream in = getAssets().open("www/ytframe.js")) {
+                String js = new Scanner(in, "UTF-8").useDelimiter("\\A").next();
+                WebViewCompat.addDocumentStartJavaScript(web, js, Collections.singleton("https://www.youtube.com"));
+            } catch (IOException ignored) {
+            }
+        }
         web.loadUrl("file:///android_asset/www/index.html");
     }
 

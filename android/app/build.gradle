@@ -36,3 +36,7 @@ android {
     }
 }
 // The web app (android/www) is copied to app/src/main/assets/www before the build (see .github/workflows/release.yml).
+
+dependencies {
+    implementation 'androidx.webkit:webkit:1.8.0'
+}

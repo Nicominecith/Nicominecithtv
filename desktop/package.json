@@ -13,6 +13,8 @@
   "appId": "com.nico.nicotv",
   "files": [
    "main.js",
+   "embed.js",
+   "YOUTUBEADBLOCK-LICENSE",
    "app/**"
   ],
   "linux": {

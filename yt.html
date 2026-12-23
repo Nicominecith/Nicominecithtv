@@ -1,7 +1,8 @@
 <!doctype html><meta charset="utf-8"><meta name="referrer" content="strict-origin-when-cross-origin"><style>html,body,iframe{margin:0;width:100%;height:100%;border:0;background:#000;overflow:hidden}</style><iframe id="f" allow="autoplay; encrypted-media; fullscreen"></iframe>
-<script>var f=document.getElementById("f"),v=location.hash.slice(1).replace(/[^\w-]/g,""),Y="https://www.youtube.com",t=0;
+<script>var f=document.getElementById("f"),v=location.hash.slice(1).replace(/[^\w-]/g,""),q=new URLSearchParams(location.search),hl=(q.get("hl")||"").replace(/[^a-z]/g,""),short=q.get("s")=="1",Y="https://www.youtube.com",t=0;
 function yt(o){f.contentWindow.postMessage(JSON.stringify(o),Y)}
 f.onload=function(){var n=0,i=setInterval(function(){yt({event:"listening",id:1});if(++n>10)clearInterval(i)},500)};
-f.src=Y+"/embed/"+v+"?autoplay=1&playsinline=1&controls=0&rel=0&enablejsapi=1&origin="+encodeURIComponent(location.origin);
+function src(c,start){return Y+"/embed/"+v+"?autoplay=1&playsinline=1&controls="+c+"&rel=0&enablejsapi=1"+(short?"&loop=1&playlist="+v:"")+(hl?"&hl="+hl:"")+(start?"&start="+start:"")+"&origin="+encodeURIComponent(location.origin)}
+var menu=false;f.src=src(0);
 addEventListener("message",function(e){if(e.source===f.contentWindow){try{var d=JSON.parse(e.data);if(d.info&&d.info.currentTime!=null)t=d.info.currentTime}catch(x){}return}
-if(e.source!==parent||!e.data||!e.data.func)return;var fn=e.data.func,a=e.data.args||[];if(fn=="seekBy"){t=Math.max(0,t+a[0]);fn="seekTo";a=[t,true]}yt({event:"command",func:fn,args:a})})</script>
+if(e.source!==parent||!e.data||!e.data.func)return;var fn=e.data.func,a=e.data.args||[];if(fn=="nytMenu"){if(!menu){menu=true;f.src=src(1,a[0]?0:Math.floor(t))}return}if(fn=="seekBy"){t=Math.max(0,t+a[0]);fn="seekTo";a=[t,true]}yt({event:"command",func:fn,args:a})})</script>

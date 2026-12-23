@@ -1,3 +1,11 @@
+## 2.25.0
+- YouTube channel view: Videos / Shorts / Live, sorted by newest, popular or oldest
+- Shorts player with up/down, swipe and mouse wheel
+- YouTube mini player
+- Subtitle and audio track selection
+- Live chat: send button, input no longer covered by the player bar
+- Ad blocking inside the YouTube player on desktop and Android (not possible on webOS)
+
 ## 2.24.1
 - New Homebrew Channel description, screenshots and banner
 - More English texts in YouTube mode
