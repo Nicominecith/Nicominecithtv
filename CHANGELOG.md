@@ -1,3 +1,8 @@
+## 2.26.0
+- Shorts: up/down (and CH+/-) on the TV remote scrolls to the next short
+- Fix: sign-in dialog no longer stops waiting when its text changes (e.g. translation)
+- Fix: IPK layout accepted by the webosbrew package check
+
 ## 2.25.0
 - YouTube channel view: Videos / Shorts / Live, sorted by newest, popular or oldest
 - Shorts player with up/down, swipe and mouse wheel

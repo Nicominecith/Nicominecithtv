@@ -25,14 +25,15 @@ document.head.appendChild(st);
 /* ---- Anmeldung: gleicher Dialog wie bei Twitch ---- */
 function form(a,o){return fetch(AUTH+"?a="+a,{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(o)}).then(function(r){return r.text().then(function(t){try{return JSON.parse(t)}catch(e){return{error:"Anmelde-Dienst: HTTP "+r.status}}})})}
 function close(){clearTimeout(pollT);N.closeDlg()}
-function login(){clearTimeout(pollT);N.dlg("Anmeldung wird gestartet …",[["Abbrechen",close]]);var box=$("#dt");
- function alive(){return $("#dlg").style.display=="block"&&box.getAttribute("data-yt")}
+var loginSeq=0;
+function login(){clearTimeout(pollT);var seq=++loginSeq;N.dlg("Anmeldung wird gestartet …",[["Abbrechen",close]]);var box=$("#dt");
+ function alive(){return seq==loginSeq&&$("#dlg").style.display=="block"}
  box.setAttribute("data-yt","1");
  form("device",{}).then(function(d){if(!alive())return;if(!d.device_code){box.innerHTML="Anmeldung nicht möglich.<br>"+N.esc(d.error_description||d.error||d.error_code);return}
   var url=d.verification_url||d.verification_uri;
   box.innerHTML='Öffne am Handy<br><b class="u">'+N.esc(url)+'</b><br>und gib den Code ein:<br><b class="cd">'+N.esc(d.user_code)+'</b><br><small>oder scanne den QR-Code</small>'+N.qr(url);
-  var code=box.innerHTML,wait=(d.interval||5)*1000,end=Date.now()+d.expires_in*1000;
-  (function poll(){pollT=setTimeout(function(){if(!alive()||box.innerHTML!==code)return;if(Date.now()>end){box.innerHTML="Code abgelaufen. Bitte neu anmelden.";return}
+  var wait=(d.interval||5)*1000,end=Date.now()+d.expires_in*1000;
+  (function poll(){pollT=setTimeout(function(){if(!alive())return;if(Date.now()>end){box.innerHTML="Code abgelaufen. Bitte neu anmelden.";return}
    form("token",{device_code:d.device_code}).then(function(t){if(t.access_token){save(t);cache={};N.closeDlg();N.toast("Angemeldet ✓");me(function(){if(Y.on)Y.load()});watch()}
     else if(t.error=="authorization_pending")poll();else if(t.error=="slow_down"){wait+=5000;poll()}else box.innerHTML="Anmeldung fehlgeschlagen: "+N.esc(t.error)},poll)},wait)})()
  }).catch(function(){if(alive())box.innerHTML="Hm, keine Verbindung zum Anmelde-Dienst. Prüfe kurz dein Internet."})}
@@ -166,6 +167,8 @@ shield.addEventListener("touchstart",function(e){ty=e.touches[0].clientY;swiped=
 shield.addEventListener("touchend",function(e){if(ty==null)return;var d=ty-e.changedTouches[0].clientY;ty=null;if(Math.abs(d)>60){swiped=true;step(d>0?1:-1)}},{passive:true});
 shield.addEventListener("click",function(e){e.stopPropagation();if(swiped){swiped=false;return}if(mini)return expand();paused=!paused;cmd(paused?"pauseVideo":"playVideo");var b=ctr.querySelector(".f");if(b)b.textContent=paused?"▶ Weiter":"⏸ Pause"});
 play.addEventListener("wheel",function(e){if(!sh||mini||menu)return;e.preventDefault();if(Date.now()-wheelT<600||Math.abs(e.deltaY)<20)return;wheelT=Date.now();step(e.deltaY>0?1:-1)},{passive:false});
+window.addEventListener("keydown",function(e){var k=e.keyCode,d=k==38||k==33||k==427?-1:k==40||k==34||k==428?1:0;
+ if(!d||!cur||!sh||mini||menu||$("#dlg").style.display=="block")return;e.preventDefault();e.stopImmediatePropagation();step(d)},true);
 function open(v,short,keep){var h=get("hist",[]).filter(function(x){return x.id!=v.id});h.unshift(v);put("hist",h.slice(0,16));
  if(!keep&&!(cur&&mini))ret=document.activeElement;cur=v;paused=muted=menu=mini=false;tracks=null;sh=short||(v._short?{list:[v],i:0}:null);clearTimeout(chatT);play.style.display="block";
  var au=get("audio","");frame.src=PLAYER+"?v="+v.id+(sh?"&s=1":"")+(au?"&hl="+au:"")+"#"+v.id;ctr.innerHTML="";log.innerHTML="";
