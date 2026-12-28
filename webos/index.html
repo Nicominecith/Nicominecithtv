@@ -198,7 +198,14 @@ html:not(.phone) #ov.br{left:auto;right:24px}
 #afkr{position:relative;display:inline-block}#afkr:before,#afkr:after{content:"";position:absolute;left:-22px;top:-22px;right:-22px;bottom:-22px;border-radius:50%;border:4px solid transparent;border-top-color:#e23a4a;animation:spin 4s linear infinite}
 #afkr:after{left:-38px;top:-38px;right:-38px;bottom:-38px;border-top-color:transparent;border-bottom-color:#8c1d2c;animation:spin 7s linear infinite reverse}
 @keyframes spin{to{transform:rotate(360deg)}}#afkb b{margin-top:52px}
-</style></head><body>
+</style><style>
+body:not(.perf) .glass,body:not(.perf) .btn{background:linear-gradient(135deg,rgba(255,255,255,.17),rgba(255,255,255,.05));border-color:rgba(255,255,255,.26);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 8px 28px rgba(0,0,0,.28)}
+body:not(.perf) .card.glass{background:linear-gradient(150deg,rgba(70,45,70,.72),rgba(28,16,28,.62))}
+body:not(.perf) #bar,body:not(.perf) #dbox,body:not(.perf) #yto,body:not(.perf) #ytc{-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%)}
+body:not(.perf) #yto.glass{background:linear-gradient(135deg,rgba(55,38,55,.78),rgba(18,12,18,.66))}
+body .btn.f:focus,body .card.f:focus{outline:3px solid #fff;outline-offset:2px}
+</style>
+</head><body>
 <div id="bg"></div>
 <div id="bar" class="glass"><img src="logo.png"><h1>NICOMINECITH TV<small id="sub">Live gerade</small></h1>
 <div class="btn f on" tabindex="0" data-tab="live">Live</div><div class="btn f" tabindex="0" data-tab="vid" id="vidb" style="display:none">Videos</div><div class="btn f" tabindex="0" data-tab="cat">Kategorien</div><div class="btn f" tabindex="0" data-tab="fav">Favoriten</div><div class="btn f" tabindex="0" data-tab="follow">Folge ich</div><div class="btn f" tabindex="0" data-tab="hist">Zuletzt</div>
@@ -600,7 +607,7 @@ function pill(){var ch=$("#ch"),up=ch.scrollHeight-ch.scrollTop-ch.clientHeight>
 function chScroll(d){var ch=$("#ch");ch.scrollTop+=d*Math.round(ch.clientHeight*.6);pill()}
 function chDown(){var ch=$("#ch");ch.scrollTop=ch.scrollHeight;pill()}
 var mini=false,rt=0,retryFn=null;
-var APPV="2.26.0",perfOn=false,PQ=[],PT=0;
+var APPV="2.27.0",perfOn=false,PQ=[],PT=0;
 function sx(t){var sm={"/shrug":"¯\\_(ツ)_/¯","/tableflip":"(╯°□°)╯︵ ┻━┻","/unflip":"┬─┬ ノ( ゜-゜ノ)","/lenny":"( ͡° ͜ʖ ͡°)"},w=t.split(/\s+/)[0].toLowerCase();if(sm[w])return (t.substring(w.length).replace(/^\s+/,"")+" "+sm[w]).replace(/^\s+/,"");if(w=="/roll"){var n=Math.max(2,Math.min(1000,+t.split(/\s+/)[1]||100));return "🎲 "+(me?me.login:"")+" würfelt "+(1+Math.floor(Math.random()*n))+" (1-"+n+")"}return t}
 function perfCalc(){return set.pf==1||(!set.pf&&((navigator.deviceMemory&&navigator.deviceMemory<=3)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=4)))}
 function pushMsg(d){PQ.push(d);if(!PT)PT=setTimeout(flushMsg,perfOn?250:100)}
@@ -766,7 +773,7 @@ function open(it,isVod){rpClr();PQ=[];mini=false;rt=0;retryFn=null;$("#player").
  if(!isVod){chatOn=true;$("#ch").style.display="";layout();chat(it.login);chanInit(it.login)}else{$("#ch").style.display="none";layout()}if(!isVod){infoStart(it);updInfo()}}
 function closePlayer(){PQ=[];$("#cmdl").style.display="none";mini=false;$("#player").className="";updMini();$("#cdn").style.display="none";snd("back");clearTimeout(slpT);si=0;$("#pz").textContent="Timer: Aus";clearInterval(AD.t);AD.gen++;clearInterval(infoT);offl=false;var v=$("#v");v.pause();v.removeAttribute("src");v.load();closeChat();closeW();selMode=false;buf=[];$("#ch").innerHTML="";hideOv();$("#hud").style.display="none";$("#player").style.display="none";if(retFocus&&document.body.contains(retFocus))retFocus.focus();else focusFirst()}
 /* Bedienung */
-function vis(){var pl=($("#player").style.display=="block"&&!mini);return [].filter.call(document.querySelectorAll(".f"),function(e){return e.offsetParent&&(dlgOpen?$("#dlg").contains(e):(pl?$("#player").contains(e):!$("#player").contains(e)&&!$("#dlg").contains(e)))})}
+function vis(){var y=document.getElementById("ytp");if(!dlgOpen&&y&&y.style.display=="block"&&!/mini/.test(y.className))return [].filter.call(y.querySelectorAll(".f"),function(e){return e.offsetParent&&getComputedStyle(e).visibility!="hidden"});var pl=($("#player").style.display=="block"&&!mini);return [].filter.call(document.querySelectorAll(".f"),function(e){return e.offsetParent&&(dlgOpen?$("#dlg").contains(e):(pl?$("#player").contains(e):!$("#player").contains(e)&&!$("#dlg").contains(e)))})}
 function move(k){var a=document.activeElement,l=vis();if(l.indexOf(a)<0)return l[0]&&l[0].focus();var r=a.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,best=null,bs=1e9;
  l.forEach(function(e){if(e===a)return;var b=e.getBoundingClientRect(),x=b.left+b.width/2-cx,y=b.top+b.height/2-cy,ok=k==37?x<-10:k==39?x>10:k==38?y<-10:y>10;if(!ok)return;var h=k==37||k==39,s=(h?Math.abs(x):Math.abs(y))+(h?Math.abs(y):Math.abs(x))*3;if(s<bs){bs=s;best=e}});
  if(best){best.focus();if(/(^| )card( |$)/.test(best.className))best.scrollIntoView({block:"center"});else if(k==38)window.scrollTo(0,0)}}

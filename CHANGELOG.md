@@ -1,3 +1,8 @@
+## 2.27.0
+- Glass design
+- More English texts
+- YouTube player: focus stays in the player, Back closes it
+
 ## 2.26.0
 - Shorts: up/down (and CH+/-) on the TV remote scrolls to the next short
 - Fix: sign-in dialog no longer stops waiting when its text changes (e.g. translation)

@@ -126,7 +126,8 @@ Y.act=function(a){if(a._fn)return false;var id=a.id;if(id=="search"){find(a.valu
  var t=a.getAttribute("data-tab");if(t){$("#search").value="";if(t=="set"){N.tab(t);return false}N.tab(t);Y.load();return true}
  var it=a._it;if(!it||!it.yt)return false;
  if(it.yt=="video")open(it.v,it.short);else if(it.yt=="cat")category(it,false);else if(it.yt=="chan")channel(it.c);return true};
-Y.back=function(){if(Y.sub=="chan"){channels();return true}if(Y.sub=="chans"){N.tab("follow");Y.load();return true}if(Y.sub=="cat"){N.tab("cat");Y.load();return true}
+Y.back=function(){if(cur&&!mini){if(menu){menu=false;cls();wake();var b=ctr.querySelector(".f");if(b)b.focus()}else stop();return true}
+ if(Y.sub=="chan"){channels();return true}if(Y.sub=="chans"){N.tab("follow");Y.load();return true}if(Y.sub=="cat"){N.tab("cat");Y.load();return true}
  if(Y.sub=="search"||N.tab()!="live"){$("#search").value="";N.tab("live");Y.load();return true}mode(false);return true};
 Y.sets=function(){return [{big:1,name:"Start-Ansicht",line:get("start","tw")=="yt"?"YouTube":"Twitch",yts:function(){put("start",get("start","tw")=="yt"?"tw":"yt")}},
  {big:1,name:"YouTube: Live-Meldungen",line:get("alerts",1)?"An":"Aus",yts:function(){put("alerts",get("alerts",1)?0:1);liveSeen=null;watch()}},
