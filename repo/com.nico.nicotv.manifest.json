@@ -8,8 +8,8 @@
   "sourceUrl": "https://github.com/Nicominecith/Nicominecithtv",
   "rootRequired": false,
   "ipkUrl": "https://github.com/Nicominecith/Nicominecithtv/releases/download/v2.28.0/NicominecithTV_WebOS_based_TV.ipk",
-  "ipkSize": 428468,
+  "ipkSize": 428440,
   "ipkHash": {
-    "sha256": "bcda2444ee63cca84a41b7e814fac8106ea718e6972797ff9bc73212ca90012b"
+    "sha256": "d63c9bdeec89c07a7a02ad0db43d167ea47d3a0c5c21927b476ec9c165ba37d6"
   }
 }
