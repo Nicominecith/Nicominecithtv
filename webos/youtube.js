@@ -170,11 +170,14 @@ shield.addEventListener("click",function(e){e.stopPropagation();if(swiped){swipe
 play.addEventListener("wheel",function(e){if(!sh||mini||menu)return;e.preventDefault();if(Date.now()-wheelT<600||Math.abs(e.deltaY)<20)return;wheelT=Date.now();step(e.deltaY>0?1:-1)},{passive:false});
 window.addEventListener("keydown",function(e){var k=e.keyCode,d=k==38||k==33||k==427?-1:k==40||k==34||k==428?1:0;
  if(!d||!cur||!sh||mini||menu||$("#dlg").style.display=="block")return;e.preventDefault();e.stopImmediatePropagation();step(d)},true);
+function ytApp(id){try{var b=new PalmServiceBridge();b.onservicecallback=function(r){var o={};try{o=JSON.parse(r)}catch(e){}if(o.returnValue)stop();else N.toast("YouTube-App nicht gefunden")};
+ N.toast("Öffne in der YouTube-App …");b.call("luna://com.webos.applicationManager/launch",JSON.stringify({id:"youtube.leanback.v4",params:{contentTarget:"https://www.youtube.com/tv?v="+id}}))}catch(e){N.toast("YouTube-App nicht gefunden")}}
 function open(v,short,keep){var h=get("hist",[]).filter(function(x){return x.id!=v.id});h.unshift(v);put("hist",h.slice(0,16));
  if(!keep&&!(cur&&mini))ret=document.activeElement;cur=v;paused=muted=menu=mini=false;tracks=null;sh=short||(v._short?{list:[v],i:0}:null);clearTimeout(chatT);play.style.display="block";
  var au=get("audio","");frame.src=PLAYER+"?v="+v.id+(sh?"&s=1":"")+(au?"&hl="+au:"")+"#"+v.id;ctr.innerHTML="";log.innerHTML="";
  var s=v.snippet,ch=s.channelId,live=isLive(v),sub=null,ready=false;title.textContent=s.channelTitle;info.textContent=s.title;
  var p=btn("⏸ Pause",function(){paused=!paused;cmd(paused?"pauseVideo":"playVideo");p.textContent=paused?"▶ Weiter":"⏸ Pause"},ctr);
+ if(window.PalmServiceBridge)btn("▶ YouTube-App",function(){ytApp(v.id)},ctr);
  if(sh){btn("▲ Voriges",function(){step(-1)},ctr);btn("▼ Nächstes",function(){step(1)},ctr)}
  else if(!live){btn("‹ 10 s",function(){cmd("seekBy",[-10])},ctr);btn("30 s ›",function(){cmd("seekBy",[30])},ctr)}
  btn("Ton an/aus",function(){muted=!muted;cmd(muted?"mute":"unMute")},ctr);

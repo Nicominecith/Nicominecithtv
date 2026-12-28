@@ -1,3 +1,8 @@
+## 2.28.0
+- webOS: open the current YouTube video in the TV's YouTube app
+- Refreshed design
+- More English texts, video titles stay untouched
+
 ## 2.27.0
 - Glass design
 - More English texts
