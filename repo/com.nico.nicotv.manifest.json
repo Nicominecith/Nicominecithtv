@@ -1,15 +1,15 @@
 {
   "id": "com.nico.nicotv",
-  "version": "2.28.0",
+  "version": "2.28.1",
   "type": "web",
   "title": "Nicominecith TV",
   "appDescription": "Twitch & YouTube client: live, videos, chat, alerts",
   "iconUri": "https://raw.githubusercontent.com/Nicominecith/Nicominecithtv/main/webos/largeIcon.png",
   "sourceUrl": "https://github.com/Nicominecith/Nicominecithtv",
   "rootRequired": false,
-  "ipkUrl": "https://github.com/Nicominecith/Nicominecithtv/releases/download/v2.28.0/NicominecithTV_WebOS_based_TV.ipk",
-  "ipkSize": 428440,
+  "ipkUrl": "https://github.com/Nicominecith/Nicominecithtv/releases/download/v2.28.1/NicominecithTV_WebOS_based_TV.ipk",
+  "ipkSize": 428810,
   "ipkHash": {
-    "sha256": "d63c9bdeec89c07a7a02ad0db43d167ea47d3a0c5c21927b476ec9c165ba37d6"
+    "sha256": "de1991a6b9d3e459f9d356696a42044708688fda4ccf7c5882c8fd2ac534c878"
   }
 }

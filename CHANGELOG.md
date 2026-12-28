@@ -1,3 +1,6 @@
+## 2.28.1
+- Fix: the name in the top bar is never cut off
+
 ## 2.28.0
 - webOS: open the current YouTube video in the TV's YouTube app
 - Refreshed design
